@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Xorazmiy IT Olimpiadasi</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .option-card:hover {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .selected-option {
+            border-color: #60a5fa !important;
+            background: rgba(96, 165, 250, 0.2) !important;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen pb-20">
+
+    <div class="relative overflow-hidden py-16 px-4">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-20 pointer-events-none">
+            <div class="absolute top-0 left-1/4 w-64 h-64 bg-blue-500 rounded-full filter blur-[120px]"></div>
+            <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-purple-500 rounded-full filter blur-[120px]"></div>
+        </div>
+
+        <div class="container mx-auto text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 float-anim">
+                Al-Xorazmiy <span class="gradient-text">Olimpiadasi</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto">
+                Kelajak dasturchilari bellashuvi. HTML, CSS va JavaScript bo'yicha bilimlaringizni sinab ko'ring.
+            </p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 max-w-4xl">
+        <div class="glass p-8 rounded-3xl mb-12 shadow-2xl">
+            <h3 class="text-xl font-bold mb-6 flex items-center">
+                <span class="bg-blue-500 w-2 h-8 rounded-full mr-3"></span> Ishtirokchi Ma'lumotlari
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label class="text-sm text-gray-400 ml-1">To'liq ism-familiyangiz</label>
+                    <input type="text" id="fullname" placeholder="Masalan: Ali Valiyev"
+                        class="w-full bg-slate-800/50 border border-slate-700 p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm text-gray-400 ml-1">Maktab yoki O'quv markazi</label>
+                    <input type="text" id="school" placeholder="Masalan: 21-IDUM"
+                        class="w-full bg-slate-800/50 border border-slate-700 p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                </div>
+            </div>
+        </div>
+
+        <div id="quiz-area" class="space-y-8">
+        </div>
+
+        <div class="mt-12 flex flex-col md:flex-row gap-4">
+            <button onclick="calculateResults()"
+                class="flex-[2] bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-5 rounded-2xl transition-all transform hover:scale-[1.02] active:scale-95 shadow-xl shadow-blue-500/20">
+                🚀 Testni yakunlash
+            </button>
+            <button id="pdfBtn" onclick="generatePDF()"
+                class="hidden flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-5 rounded-2xl transition-all border border-slate-600">
+                📥 Sertifikatni yuklash (PDF)
+            </button>
+        </div>
+
+        <div id="result-board" class="hidden mt-12 glass p-10 rounded-[40px] border-2 border-blue-500/30 text-center">
+            <h2 class="text-2xl font-bold text-gray-300">Natijangiz</h2>
+            <div class="text-8xl font-black gradient-text my-4" id="score-val">0</div>
+            <div class="w-full bg-slate-800 h-4 rounded-full overflow-hidden mb-8">
+                <div id="progress-bar"
+                    class="h-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-1000"
+                    style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <div class="bg-slate-800/50 p-6 rounded-3xl">
+                    <p class="text-green-400 text-sm mb-1 font-bold uppercase">To'g'ri</p>
+                    <span id="correct-val" class="text-3xl font-bold">0</span>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-3xl">
+                    <p class="text-red-400 text-sm mb-1 font-bold uppercase">Xato</p>
+                    <span id="wrong-val" class="text-3xl font-bold">0</span>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-3xl">
+                    <p class="text-blue-400 text-sm mb-1 font-bold uppercase">Foiz</p>
+                    <span id="percent-val" class="text-3xl font-bold">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // HTML
+            { q: "HTMLda eng katta sarlavha qaysi teg yordamida yoziladi?", a: ["&lt;head&gt;", "&lt;h6&gt;", "&lt;heading&gt;", "&lt;h1&gt;"], c: 3 },
+            { q: "Yangi varaqda (tab) ochiladigan havola yaratish uchun qaysi atribut kerak?", a: ["target='_blank'", "target='_new'", "href='new'", "rel='external'"], c: 0 },
+            { q: "Ro'yxatning tartiblangan (raqamli) turini aniqlang:", a: ["&lt;ul&gt;", "&lt;li&gt;", "&lt;ol&gt;", "&lt;dl&gt;"], c: 2 },
+
+            // CSS
+            { q: "Elementning ichki bo'shlig'ini (kontent va chegara orasida) qaysi xossa belgilaydi?", a: ["margin", "padding", "border-spacing", "gap"], c: 1 },
+            { q: "CSSda 'ID' selektori qanday belgi bilan yoziladi?", a: [".", "&", "#", "@"], c: 2 },
+            { q: "Elementni ekranning o'rtasiga joylash uchun Flexboxda nima ishlatiladi?", a: ["align-items: center", "justify-content: center", "Har ikkalasi", "display: block"], c: 2 },
+            { q: "CSSda matn rangini o'zgartirish xossasi qaysi?", a: ["text-color", "color", "font-style", "background-color"], c: 1 },
+
+            // JS
+            { q: "O'zgarmas qiymatli o'zgaruvchi qaysi kalit so'z bilan e'lon qilinadi?", a: ["var", "let", "const", "fixed"], c: 2 },
+            { q: "Foydalanuvchiga ogohlantirish oynasini chiqarish funksiyasi?", a: ["msg()", "print()", "alert()", "console.log()"], c: 2 },
+            { q: "JSda massivning oxiriga element qo'shish funksiyasi qaysi?", a: ["pop()", "push()", "shift()", "add()"], c: 1 }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-area');
+            questions.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = "glass p-6 md:p-8 rounded-[32px] transition-all hover:shadow-blue-500/10 hover:shadow-2xl";
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="bg-blue-600/20 text-blue-400 w-10 h-10 flex items-center justify-center rounded-xl font-bold border border-blue-500/30">${idx + 1}</span>
+                        <div class="h-[1px] flex-1 bg-slate-700"></div>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-6 text-gray-100">${item.q}</h4>
+                    <div class="grid grid-cols-1 gap-3">
+                        ${item.a.map((ans, i) => `
+                            <label onclick="selectOption(${idx}, ${i})" id="label-${idx}-${i}" class="option-card flex items-center p-4 rounded-2xl border border-slate-700 cursor-pointer transition-all">
+                                <input type="radio" name="q${idx}" value="${i}" class="hidden">
+                                <div class="w-6 h-6 rounded-full border-2 border-slate-600 mr-4 flex items-center justify-center transition-all check-circle">
+                                    <div class="w-3 h-3 bg-blue-500 rounded-full opacity-0 transition-all"></div>
+                                </div>
+                                <span class="text-gray-300 font-medium">${ans}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.selectOption = function (qIdx, oIdx) {
+            // Unselect others in the same question
+            document.querySelectorAll(`[id^="label-${qIdx}-"]`).forEach(el => {
+                el.classList.remove('selected-option');
+                el.querySelector('.check-circle').classList.replace('border-blue-500', 'border-slate-600');
+                el.querySelector('.check-circle div').classList.add('opacity-0');
+            });
+            // Select current
+            const target = document.getElementById(`label-${qIdx}-${oIdx}`);
+            target.classList.add('selected-option');
+            target.querySelector('.check-circle').classList.replace('border-slate-600', 'border-blue-500');
+            target.querySelector('.check-circle div').classList.remove('opacity-0');
+        };
+
+        function calculateResults() {
+            const name = document.getElementById('fullname').value;
+            if (!name) {
+                alert("Iltimos, ismingizni kiriting!");
+                return;
+            }
+
+            let correct = 0;
+            questions.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                if (selected && parseInt(selected.value) === item.c) {
+                    correct++;
+                }
+            });
+
+            const percent = (correct / questions.length) * 100;
+
+            document.getElementById('score-val').innerText = correct * 10;
+            document.getElementById('correct-val').innerText = correct;
+            document.getElementById('wrong-val').innerText = questions.length - correct;
+            document.getElementById('percent-val').innerText = percent.toFixed(0) + "%";
+            document.getElementById('progress-bar').style.width = percent + "%";
+
+            document.getElementById('result-board').classList.remove('hidden');
+            document.getElementById('pdfBtn').classList.remove('hidden');
+            document.getElementById('result-board').scrollIntoView({ behavior: "smooth" });
+        }
+
+        function generatePDF() {
+            const name = document.getElementById('fullname').value;
+            const score = document.getElementById('score-val').innerText;
+            const school = document.getElementById('school').value;
+
+            const el = document.createElement('div');
+            el.innerHTML = `
+                <div style="padding: 50px; text-align: center; border: 15px solid #1e293b; font-family: sans-serif;">
+                    <h1 style="color: #3b82f6; font-size: 40px; margin-bottom: 10px;">SERTIFIKAT</h1>
+                    <p style="font-size: 20px;">Al-Xorazmiy nomidagi IT Olimpiadasi</p>
+                    <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ddd;">
+                    <p>Ushbu sertifikat topshiriladi:</p>
+                    <h2 style="font-size: 32px; color: #1e293b; margin: 20px 0;">${name}</h2>
+                    <p>Muassasa: <b>${school || 'Noma\'lum'}</b></p>
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 10px; display: inline-block; margin-top: 20px;">
+                        <p style="margin: 0;">To'plangan ball: <b style="color: #3b82f6; font-size: 24px;">${score}</b></p>
+                    </div>
+                    <p style="margin-top: 40px; color: #64748b;">Sana: ${new Date().toLocaleDateString()}</p>
+                </div>
+            `;
+
+            html2pdf().set({
+                margin: 1,
+                filename: `Sertifikat_${name}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            }).from(el).save();
+        }
+
+        renderQuiz();
+    </script>
+</body>
+
+</html>

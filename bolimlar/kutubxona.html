@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Maktab Kutubxonasi - 5-11 Sinflar Darsliklari</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gradient: linear-gradient(135deg, #2c3e50, #4a6491);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header styles */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-30px, -30px) rotate(360deg);
+            }
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Stats section */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            display: block;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        /* Filters section */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .filter-btn i {
+            font-size: 1.1rem;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Search box */
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px 18px 50px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+
+        /* Books container */
+        .books-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .book-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            border-top: 5px solid var(--secondary);
+        }
+
+        .book-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-header {
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .book-grade {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .book-title {
+            font-size: 1.5rem;
+            margin: 10px 0;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .book-subject {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .book-details {
+            padding: 25px;
+        }
+
+        .book-author {
+            color: #555;
+            margin-bottom: 15px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .book-desc {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background-color: var(--success);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .download-btn:hover {
+            background-color: #219653;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .no-books {
+            text-align: center;
+            padding: 60px;
+            grid-column: 1 / -1;
+            color: #7f8c8d;
+            font-size: 1.3rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Modal for download */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.8rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-body p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .modal-btn.download {
+            background: var(--success);
+            color: white;
+        }
+
+        .modal-btn.download:hover {
+            background: #219653;
+        }
+
+        .modal-btn.cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .modal-btn.cancel:hover {
+            background: #d0d0d0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 40px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-link:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .books-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+
+            .books-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .filters {
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+
+            .books-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 30px 15px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .filter-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">📚</div>
+            <h1>Maktab Kutubxonasi</h1>
+            <p class="subtitle">5-sinfdan 11-sinfgacha bo'lgan barcha darsliklar, qo'llanmalar va o'quv adabiyotlari</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="totalBooks">0</span>
+                <span class="stat-label">Jami Kitoblar</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">7</span>
+                <span class="stat-label">Sinf Darajalari</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Fanlar Soni</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Mavjudligi</span>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Kitob nomi, muallif yoki fan bo'yicha qidirish...">
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-grade="all">
+                <i class="fas fa-book"></i> Barchasi
+            </button>
+            <button class="filter-btn" data-grade="5">
+                <i class="fas fa-graduation-cap"></i> 5-sinf
+            </button>
+            <button class="filter-btn" data-grade="6">
+                <i class="fas fa-graduation-cap"></i> 6-sinf
+            </button>
+            <button class="filter-btn" data-grade="7">
+                <i class="fas fa-graduation-cap"></i> 7-sinf
+            </button>
+            <button class="filter-btn" data-grade="8">
+                <i class="fas fa-graduation-cap"></i> 8-sinf
+            </button>
+            <button class="filter-btn" data-grade="9">
+                <i class="fas fa-graduation-cap"></i> 9-sinf
+            </button>
+            <button class="filter-btn" data-grade="10">
+                <i class="fas fa-graduation-cap"></i> 10-sinf
+            </button>
+            <button class="filter-btn" data-grade="11">
+                <i class="fas fa-graduation-cap"></i> 11-sinf
+            </button>
+        </div>
+
+        <div class="books-container" id="booksContainer">
+            <!-- Kitoblar JavaScript orqali yuklanadi -->
+        </div>
+
+        <footer>
+            <p>© 2023 Maktab Kutubxonasi. Barcha huquqlar himoyalangan.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Ushbu platforma faqat ta'limiy maqsadlarda
+                foydalanish uchun mo'ljallangan</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Foydalanish shartlari</a>
+                <a href="#" class="footer-link">Maxfiylik siyosati</a>
+                <a href="#" class="footer-link">Biz bilan bog'lanish</a>
+                <a href="#" class="footer-link">Yordam</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Yuklab olish modali -->
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Kitobni yuklab olish</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalBookTitle">Kitob nomi</p>
+                <p>Ushbu kitobni yuklab olish uchun quyidagi tugmani bosing. Yuklab olish <strong>5 soniya</strong>
+                    ichida boshlanadi.</p>
+                <div class="modal-actions">
+                    <button class="modal-btn download" id="confirmDownload">
+                        <i class="fas fa-download"></i> Yuklab olishni boshlash
+                    </button>
+                    <button class="modal-btn cancel" id="cancelDownload">
+                        <i class="fas fa-times"></i> Bekor qilish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Barcha kitoblar ma'lumotlari
+        const books = [
+            // 5-sinf kitoblari
+            { id: 1, title: "Ona tili", grade: 5, subject: "Ona tili", author: "O'zbekiston Respublikasi XTV", description: "5-sinf uchun ona tili darsligi", link: "https://kitob.uz/books/ona-tili-5", format: "PDF", size: "12.4 MB", pages: 256 },
+            { id: 2, title: "Matematika", grade: 5, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "5-sinf uchun matematika darsligi", link: "https://kitob.uz/books/matematika-5", format: "PDF", size: "14.2 MB", pages: 280 },
+            { id: 3, title: "Tabiiy fan", grade: 5, subject: "Tabiiy fan", author: "O'zbekiston Respublikasi XTV", description: "5-sinf uchun tabiiy fan darsligi", link: "https://kitob.uz/books/tabiiy-fan-5", format: "PDF", size: "18.7 MB", pages: 320 },
+            { id: 4, title: "Tarbiya", grade: 5, subject: "Tarbiya", author: "O'zbekiston Respublikasi XTV", description: "5-sinf uchun tarbiya darsligi", link: "https://kitob.uz/books/tarbiya-5", format: "PDF", size: "9.8 MB", pages: 180 },
+            { id: 5, title: "Tasviriy san'at", grade: 5, subject: "Tasviriy san'at", author: "O'zbekiston Respublikasi XTV", description: "5-sinf uchun tasviriy san'at darsligi", link: "https://kitob.uz/books/tasviriy-sanat-5", format: "PDF", size: "22.5 MB", pages: 145 },
+            { id: 6, title: "Musiqa", grade: 5, subject: "Musiqa", author: "O'zbekiston Respublikasi XTV", description: "5-sinf uchun musiqa darsligi", link: "https://kitob.uz/books/musiqa-5", format: "PDF", size: "10.3 MB", pages: 160 },
+            { id: 7, title: "Jismoniy tarbiya", grade: 5, subject: "Jismoniy tarbiya", author: "O'zbekiston Respublikasi XTV", description: "5-sinf uchun jismoniy tarbiya darsligi", link: "https://kitob.uz/books/jismoniy-tarbiya-5", format: "PDF", size: "8.7 MB", pages: 120 },
+
+            // 6-sinf kitoblari
+            { id: 8, title: "Ona tili", grade: 6, subject: "Ona tili", author: "O'zbekiston Respublikasi XTV", description: "6-sinf uchun ona tili darsligi", link: "https://kitob.uz/books/ona-tili-6", format: "PDF", size: "13.1 MB", pages: 265 },
+            { id: 9, title: "Matematika", grade: 6, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "6-sinf uchun matematika darsligi", link: "https://kitob.uz/books/matematika-6", format: "PDF", size: "15.8 MB", pages: 295 },
+            { id: 10, title: "Biologiya", grade: 6, subject: "Biologiya", author: "O'zbekiston Respublikasi XTV", description: "6-sinf uchun biologiya darsligi", link: "https://kitob.uz/books/biologiya-6", format: "PDF", size: "19.3 MB", pages: 310 },
+            { id: 11, title: "Geografiya", grade: 6, subject: "Geografiya", author: "O'zbekiston Respublikasi XTV", description: "6-sinf uchun geografiya darsligi", link: "https://kitob.uz/books/geografiya-6", format: "PDF", size: "21.4 MB", pages: 280 },
+            { id: 12, title: "Ingliz tili", grade: 6, subject: "Chet tili", author: "O'zbekiston Respublikasi XTV", description: "6-sinf uchun ingliz tili darsligi", link: "https://kitob.uz/books/ingliz-tili-6", format: "PDF", size: "11.9 MB", pages: 200 },
+
+            // 7-sinf kitoblari
+            { id: 13, title: "Algebra", grade: 7, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "7-sinf uchun algebra darsligi", link: "https://kitob.uz/books/algebra-7", format: "PDF", size: "16.5 MB", pages: 320 },
+            { id: 14, title: "Fizika", grade: 7, subject: "Fizika", author: "O'zbekiston Respublikasi XTV", description: "7-sinf uchun fizika darsligi", link: "https://kitob.uz/books/fizika-7", format: "PDF", size: "20.1 MB", pages: 350 },
+            { id: 15, title: "Kimyo", grade: 7, subject: "Kimyo", author: "O'zbekiston Respublikasi XTV", description: "7-sinf uchun kimyo darsligi", link: "https://kitob.uz/books/kimyo-7", format: "PDF", size: "18.9 MB", pages: 300 },
+            { id: 16, title: "Informatika", grade: 7, subject: "Informatika", author: "O'zbekiston Respublikasi XTV", description: "7-sinf uchun informatika darsligi", link: "https://kitob.uz/books/informatika-7", format: "PDF", size: "25.7 MB", pages: 280 },
+            { id: 17, title: "Adabiyot", grade: 7, subject: "Adabiyot", author: "O'zbekiston Respublikasi XTV", description: "7-sinf uchun adabiyot darsligi", link: "https://kitob.uz/books/adabiyot-7", format: "PDF", size: "14.8 MB", pages: 340 },
+
+            // 8-sinf kitoblari
+            { id: 18, title: "Algebra", grade: 8, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "8-sinf uchun algebra darsligi", link: "https://kitob.uz/books/algebra-8", format: "PDF", size: "17.2 MB", pages: 335 },
+            { id: 19, title: "Geometriya", grade: 8, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "8-sinf uchun geometriya darsligi", link: "https://kitob.uz/books/geometriya-8", format: "PDF", size: "15.6 MB", pages: 290 },
+            { id: 20, title: "Fizika", grade: 8, subject: "Fizika", author: "O'zbekiston Respublikasi XTV", description: "8-sinf uchun fizika darsligi", link: "https://kitob.uz/books/fizika-8", format: "PDF", size: "22.3 MB", pages: 365 },
+            { id: 21, title: "Kimyo", grade: 8, subject: "Kimyo", author: "O'zbekiston Respublikasi XTV", description: "8-sinf uchun kimyo darsligi", link: "https://kitob.uz/books/kimyo-8", format: "PDF", size: "19.8 MB", pages: 310 },
+            { id: 22, title: "Biologiya", grade: 8, subject: "Biologiya", author: "O'zbekiston Respublikasi XTV", description: "8-sinf uchun biologiya darsligi", link: "https://kitob.uz/books/biologiya-8", format: "PDF", size: "24.1 MB", pages: 380 },
+
+            // 9-sinf kitoblari
+            { id: 23, title: "Algebra", grade: 9, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "9-sinf uchun algebra darsligi", link: "https://kitob.uz/books/algebra-9", format: "PDF", size: "18.7 MB", pages: 350 },
+            { id: 24, title: "Geometriya", grade: 9, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "9-sinf uchun geometriya darsligi", link: "https://kitob.uz/books/geometriya-9", format: "PDF", size: "16.9 MB", pages: 305 },
+            { id: 25, title: "Fizika", grade: 9, subject: "Fizika", author: "O'zbekiston Respublikasi XTV", description: "9-sinf uchun fizika darsligi", link: "https://kitob.uz/books/fizika-9", format: "PDF", size: "24.5 MB", pages: 400 },
+            { id: 26, title: "Kimyo", grade: 9, subject: "Kimyo", author: "O'zbekiston Respublikasi XTV", description: "9-sinf uchun kimyo darsligi", link: "https://kitob.uz/books/kimyo-9", format: "PDF", size: "21.2 MB", pages: 330 },
+            { id: 27, title: "Biologiya", grade: 9, subject: "Biologiya", author: "O'zbekiston Respublikasi XTV", description: "9-sinf uchun biologiya darsligi", link: "https://kitob.uz/books/biologiya-9", format: "PDF", size: "26.8 MB", pages: 420 },
+            { id: 28, title: "Geografiya", grade: 9, subject: "Geografiya", author: "O'zbekiston Respublikasi XTV", description: "9-sinf uchun geografiya darsligi", link: "https://kitob.uz/books/geografiya-9", format: "PDF", size: "28.3 MB", pages: 390 },
+
+            // 10-sinf kitoblari
+            { id: 29, title: "Algebra va analiz asoslari", grade: 10, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "10-sinf uchun algebra va analiz asoslari darsligi", link: "https://kitob.uz/books/algebra-10", format: "PDF", size: "20.5 MB", pages: 380 },
+            { id: 30, title: "Geometriya", grade: 10, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "10-sinf uchun geometriya darsligi", link: "https://kitob.uz/books/geometriya-10", format: "PDF", size: "18.3 MB", pages: 320 },
+            { id: 31, title: "Fizika", grade: 10, subject: "Fizika", author: "O'zbekiston Respublikasi XTV", description: "10-sinf uchun fizika darsligi", link: "https://kitob.uz/books/fizika-10", format: "PDF", size: "27.9 MB", pages: 450 },
+            { id: 32, title: "Umumiy kimyo", grade: 10, subject: "Kimyo", author: "O'zbekiston Respublikasi XTV", description: "10-sinf uchun umumiy kimyo darsligi", link: "https://kitob.uz/books/kimyo-10", format: "PDF", size: "23.4 MB", pages: 360 },
+            { id: 33, title: "Biologiya", grade: 10, subject: "Biologiya", author: "O'zbekiston Respublikasi XTV", description: "10-sinf uchun biologiya darsligi", link: "https://kitob.uz/books/biologiya-10", format: "PDF", size: "29.1 MB", pages: 480 },
+            { id: 34, title: "Adabiyot", grade: 10, subject: "Adabiyot", author: "O'zbekiston Respublikasi XTV", description: "10-sinf uchun adabiyot darsligi", link: "https://kitob.uz/books/adabiyot-10", format: "PDF", size: "16.7 MB", pages: 400 },
+            { id: 35, title: "Tarix", grade: 10, subject: "Tarix", author: "O'zbekiston Respublikasi XTV", description: "10-sinf uchun tarix darsligi", link: "https://kitob.uz/books/tarix-10", format: "PDF", size: "19.8 MB", pages: 420 },
+
+            // 11-sinf kitoblari
+            { id: 36, title: "Algebra va analiz asoslari", grade: 11, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "11-sinf uchun algebra va analiz asoslari darsligi", link: "https://kitob.uz/books/algebra-11", format: "PDF", size: "22.1 MB", pages: 400 },
+            { id: 37, title: "Geometriya", grade: 11, subject: "Matematika", author: "O'zbekiston Respublikasi XTV", description: "11-sinf uchun geometriya darsligi", link: "https://kitob.uz/books/geometriya-11", format: "PDF", size: "19.6 MB", pages: 350 },
+            { id: 38, title: "Fizika", grade: 11, subject: "Fizika", author: "O'zbekiston Respublikasi XTV", description: "11-sinf uchun fizika darsligi", link: "https://kitob.uz/books/fizika-11", format: "PDF", size: "30.5 MB", pages: 520 },
+            { id: 39, title: "Kimyo", grade: 11, subject: "Kimyo", author: "O'zbekiston Respublikasi XTV", description: "11-sinf uchun kimyo darsligi", link: "https://kitob.uz/books/kimyo-11", format: "PDF", size: "25.8 MB", pages: 410 },
+            { id: 40, title: "Biologiya", grade: 11, subject: "Biologiya", author: "O'zbekiston Respublikasi XTV", description: "11-sinf uchun biologiya darsligi", link: "https://kitob.uz/books/biologiya-11", format: "PDF", size: "32.4 MB", pages: 550 },
+            { id: 41, title: "Informatika", grade: 11, subject: "Informatika", author: "O'zbekiston Respublikasi XTV", description: "11-sinf uchun informatika darsligi", link: "https://kitob.uz/books/informatika-11", format: "PDF", size: "28.7 MB", pages: 380 },
+            { id: 42, title: "Ingliz tili", grade: 11, subject: "Chet tili", author: "O'zbekiston Respublikasi XTV", description: "11-sinf uchun ingliz tili darsligi", link: "https://kitob.uz/books/ingliz-tili-11", format: "PDF", size: "15.2 MB", pages: 280 },
+            { id: 43, title: "Jahon tarixi", grade: 11, subject: "Tarix", author: "O'zbekiston Respublikasi XTV", description: "11-sinf uchun jahon tarixi darsligi", link: "https://kitob.uz/books/tarix-11", format: "PDF", size: "21.9 MB", pages: 460 },
+            { id: 44, title: "Iqtisodiy bilim asoslari", grade: 11, subject: "Iqtisod", author: "O'zbekiston Respublikasi XTV", description: "11-sinf uchun iqtisodiy bilim asoslari darsligi", link: "https://kitob.uz/books/iqtisod-11", format: "PDF", size: "17.5 MB", pages: 320 }
+        ];
+
+        // DOM elementlari
+        const booksContainer = document.getElementById('booksContainer');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const downloadModal = document.getElementById('downloadModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelDownload = document.getElementById('cancelDownload');
+        const confirmDownload = document.getElementById('confirmDownload');
+        const modalBookTitle = document.getElementById('modalBookTitle');
+        const totalBooksElement = document.getElementById('totalBooks');
+
+        // Joriy tanlangan kitob
+        let selectedBook = null;
+
+        // Statistikani yangilash
+        totalBooksElement.textContent = books.length;
+
+        // Kitoblarni ekranga chiqarish funksiyasi
+        function displayBooks(grade = 'all', searchQuery = '') {
+            booksContainer.innerHTML = '';
+
+            let filteredBooks = books;
+
+            // Sinf bo'yicha filtr
+            if (grade !== 'all') {
+                filteredBooks = filteredBooks.filter(book => book.grade == grade);
+            }
+
+            // Qidiruv bo'yicha filtr
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filteredBooks = filteredBooks.filter(book =>
+                    book.title.toLowerCase().includes(query) ||
+                    book.subject.toLowerCase().includes(query) ||
+                    book.author.toLowerCase().includes(query) ||
+                    book.description.toLowerCase().includes(query)
+                );
+            }
+
+            if (filteredBooks.length === 0) {
+                booksContainer.innerHTML = `
+                    <div class="no-books">
+                        <i class="fas fa-book-open" style="font-size: 4rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <h3>Kitob topilmadi</h3>
+                        <p>Siz qidirgan ma'lumot bo'yicha kitob topilmadi. Boshqa kalit so'zlar bilan qidiring yoki barcha kitoblarni ko'rish uchun "Barchasi" tugmasini bosing.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredBooks.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+
+                bookCard.innerHTML = `
+                    <div class="book-header">
+                        <span class="book-grade">${book.grade}-sinf</span>
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-subject">
+                            <i class="fas fa-bookmark"></i> ${book.subject}
+                        </p>
+                    </div>
+                    <div class="book-details">
+                        <p class="book-author">
+                            <i class="fas fa-user-edit"></i> ${book.author}
+                        </p>
+                        <p class="book-desc">${book.description}</p>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 20px; color: #7f8c8d; font-size: 0.9rem;">
+                            <span><i class="fas fa-file-alt"></i> ${book.format}</span>
+                            <span><i class="fas fa-weight-hanging"></i> ${book.size}</span>
+                            <span><i class="fas fa-copy"></i> ${book.pages} bet</span>
+                        </div>
+                        <a href="#" class="download-btn download-trigger" data-id="${book.id}">
+                            <i class="fas fa-download"></i> Yuklab olish
+                        </a>
+                    </div>
+                `;
+
+                booksContainer.appendChild(bookCard);
+            });
+
+            // Yuklab olish tugmalariga hodisa qo'shish
+            document.querySelectorAll('.download-trigger').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const bookId = parseInt(this.getAttribute('data-id'));
+                    selectedBook = books.find(book => book.id === bookId);
+
+                    if (selectedBook) {
+                        modalBookTitle.textContent = `${selectedBook.title} (${selectedBook.grade}-sinf)`;
+                        downloadModal.style.display = 'flex';
+                    }
+                });
+            });
+        }
+
+        // Filter tugmalariga hodisa qo'shish
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const grade = button.getAttribute('data-grade');
+                const searchQuery = searchInput.value;
+                displayBooks(grade, searchQuery);
+            });
+        });
+
+        // Qidiruv inputiga hodisa qo'shish
+        searchInput.addEventListener('input', () => {
+            const activeFilter = document.querySelector('.filter-btn.active');
+            const grade = activeFilter ? activeFilter.getAttribute('data-grade') : 'all';
+            const searchQuery = searchInput.value;
+            displayBooks(grade, searchQuery);
+        });
+
+        // Modalni yopish
+        closeModal.addEventListener('click', () => {
+            downloadModal.style.display = 'none';
+        });
+
+        cancelDownload.addEventListener('click', () => {
+            downloadModal.style.display = 'none';
+        });
+
+        // Modal tashqarisini bosganda yopish
+        window.addEventListener('click', (e) => {
+            if (e.target === downloadModal) {
+                downloadModal.style.display = 'none';
+            }
+        });
+
+        // Yuklab olishni tasdiqlash
+        confirmDownload.addEventListener('click', () => {
+            if (selectedBook) {
+                // 5 soniya kutish va haqiqiy yuklab olish sahifasiga yo'naltirish
+                confirmDownload.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yuklanmoqda...';
+                confirmDownload.disabled = true;
+
+                setTimeout(() => {
+                    // Haqiqiy yuklab olish sahifasiga ochish
+                    window.open(selectedBook.link, '_blank');
+                    downloadModal.style.display = 'none';
+
+                    // Tugmani qayta tiklash
+                    setTimeout(() => {
+                        confirmDownload.innerHTML = '<i class="fas fa-download"></i> Yuklab olishni boshlash';
+                        confirmDownload.disabled = false;
+                    }, 1000);
+                }, 2000);
+            }
+        });
+
+        // Dastlab barcha kitoblarni chiqarish
+        displayBooks();
+
+        // Sayt yuklanganda animatsiya
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

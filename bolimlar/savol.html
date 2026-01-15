@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savol-Javob (FAQ) - Maktab Sayti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --warning: #f1c40f;
+            --danger: #e74c3c;
+            --info: #9b59b6;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gradient: linear-gradient(135deg, #2c3e50, #4a6491);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header styles */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        /* Stats section */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            display: block;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        /* Category tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .category-tab {
+            padding: 12px 25px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .category-tab i {
+            font-size: 1.1rem;
+        }
+
+        .category-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-tab.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Search box */
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px 18px 50px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+
+        /* FAQ container */
+        .faq-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+
+        /* FAQ item */
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: #f9f9f9;
+        }
+
+        .faq-question.active {
+            background-color: #f0f7ff;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            flex: 1;
+        }
+
+        .question-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 20px;
+        }
+
+        .question-category {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+        }
+
+        .question-icon {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active .question-icon {
+            transform: rotate(180deg);
+            color: var(--success);
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: white;
+        }
+
+        .faq-answer.active {
+            padding: 0 30px 30px;
+            max-height: 1000px;
+        }
+
+        .answer-content {
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 4px solid var(--success);
+        }
+
+        .answer-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Ask question form */
+        .ask-form-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .ask-form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark);
+            font-size: 1.8rem;
+        }
+
+        .ask-form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 16px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #219653;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        /* Admin notification */
+        .admin-notification {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .admin-notification.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #856404;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-link:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .faq-question {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .question-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .category-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .category-tab {
+                width: 100%;
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .ask-form-container {
+                padding: 25px;
+            }
+
+            .faq-question {
+                padding: 20px;
+            }
+
+            .faq-answer.active {
+                padding: 0 20px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 25px 15px;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .question-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">❓</div>
+            <h1>Savol-Javob (FAQ)</h1>
+            <p class="subtitle">Maktab hayoti, o'quv jarayoni va boshqa masalalar bo'yicha ko'p so'raladigan savollarga
+                javoblar</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="totalQuestions">0</span>
+                <span class="stat-label">Jami Savollar</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">5</span>
+                <span class="stat-label">Kategoriyalar</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Mavjudligi</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="answeredQuestions">0</span>
+                <span class="stat-label">Javob Berilgan</span>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Savolingizni yozing yoki mavzuni qidiring...">
+        </div>
+
+        <div class="category-tabs">
+            <button class="category-tab active" data-category="all">
+                <i class="fas fa-globe"></i> Barchasi
+            </button>
+            <button class="category-tab" data-category="admission">
+                <i class="fas fa-user-graduate"></i> Qabul
+            </button>
+            <button class="category-tab" data-category="schedule">
+                <i class="fas fa-calendar-alt"></i> Dars Jadvali
+            </button>
+            <button class="category-tab" data-category="documents">
+                <i class="fas fa-file-alt"></i> Hujjatlar
+            </button>
+            <button class="category-tab" data-category="payment">
+                <i class="fas fa-money-bill-wave"></i> To'lovlar
+            </button>
+            <button class="category-tab" data-category="other">
+                <i class="fas fa-question-circle"></i> Boshqalar
+            </button>
+        </div>
+
+        <div class="admin-notification" id="adminNotification">
+            <div class="notification-header">
+                <i class="fas fa-bell"></i>
+                <strong>Administrator uchun yangi savol!</strong>
+            </div>
+            <p id="notificationMessage">Foydalanuvchi yangi savol qoldirdi. Javob bering.</p>
+        </div>
+
+        <div class="faq-container" id="faqContainer">
+            <!-- FAQ elementlari JavaScript orqali yuklanadi -->
+        </div>
+
+        <div class="ask-form-container">
+            <h2 class="ask-form-title">Savolingizni bering</h2>
+            <form class="ask-form" id="askForm">
+                <div class="form-group">
+                    <label for="userName">Ismingiz *</label>
+                    <input type="text" id="userName" placeholder="Ismingizni kiriting" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userEmail">Elektron pochta</label>
+                    <input type="email" id="userEmail" placeholder="Email manzilingiz (ixtiyoriy)">
+                </div>
+
+                <div class="form-group">
+                    <label for="questionCategory">Savol kategoriyasi *</label>
+                    <select id="questionCategory" required>
+                        <option value="">Kategoriyani tanlang</option>
+                        <option value="admission">Qabul va o'tish</option>
+                        <option value="schedule">Dars jadvali va vaqt</option>
+                        <option value="documents">Hujjatlar va talablar</option>
+                        <option value="payment">To'lovlar va stipendiyalar</option>
+                        <option value="teachers">O'qituvchilar va metodika</option>
+                        <option value="facilities">Infratuzilma va xizmatlar</option>
+                        <option value="events">Tadbirlar va musobaqalar</option>
+                        <option value="other">Boshqa savollar</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="questionText">Savolingiz *</label>
+                    <textarea id="questionText" placeholder="Savolingizni batafsil yozing..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Savolni yuborish
+                </button>
+            </form>
+        </div>
+
+        <footer>
+            <p>© 2023 Maktab Savol-Javob Tizimi. Barcha huquqlar himoyalangan.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Savollarga 24 soat ichida javob beriladi</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Bosh sahifa</a>
+                <a href="#" class="footer-link">Maktab haqida</a>
+                <a href="#" class="footer-link">Aloqa</a>
+                <a href="#" class="footer-link">Maxfiylik siyosati</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // FAQ ma'lumotlari
+        const faqData = [
+            {
+                id: 1,
+                question: "Maktabga qanday hujjatlar topshiriladi?",
+                answer: "Maktabga quyidagi hujjatlarni topshirishingiz kerak:<br><br>1. Arizaning shakllangan shakli<br>2. O'quvchining tug'ilganlik haqidagi guvohnomasi (nusxasi)<br>3. Ota-onalarning pasporti (nusxasi)<br>4. 3x4 o'lchamdagi 4 ta rasm<br>5. Tibbiy ma'lumotnoma (083-у shaklda)<br>6. Oldingi ta'lim muassasasidan ma'lumotnoma",
+                category: "admission",
+                date: "15.10.2023",
+                views: 245,
+                helpful: 189
+            },
+            {
+                id: 2,
+                question: "To'garaklar soat nechada boshlanadi?",
+                answer: "To'garaklar darslardan keyin 15:30 dan boshlanadi:<br><br>• Dasturlash to'garagi: Dushanba, Chorshanba 15:30-17:00<br>• Matematika to'garagi: Seshanba, Payshanba 15:30-17:00<br>• Ingliz tili to'garagi: Juma 15:30-17:30<br>• Sport to'garaklari: Har kuni 16:00-18:00<br>• Badiiy to'garak: Dushanba, Chorshanba 15:30-17:00",
+                category: "schedule",
+                date: "12.10.2023",
+                views: 187,
+                helpful: 156
+            },
+            {
+                id: 3,
+                question: "Oshxonada qanday taomlar tayyorlanadi?",
+                answer: "Oshxonamizda bolalarning sog'lig'iga zarar bermaydigan tabiiy mahsulotlardan tayyorlangan taomlar beriladi. Kunlik menyu:<br><br>• <strong>Nonushta (8:30-9:00)</strong>: Sutli yorma, qaymoq, non, choy<br>• <strong>Tushlik (12:30-13:30)</strong>: Sho'rva, ikkinchi ovqat, salat, kompot<br>• <strong>Menyu misoli</strong>: Manti, lag'mon, shashlik, kabob<br><br>Barcha taomlar sanitariya talablariga qat'iy rioya qilgan holda tayyorlanadi.",
+                category: "other",
+                date: "10.10.2023",
+                views: 312,
+                helpful: 278
+            },
+            {
+                id: 4,
+                question: "Darslar soat nechada boshlanadi?",
+                answer: "Maktabda darslar ikki smenada o'tkaziladi:<br><br>• <strong>1-smena</strong>: 8:00 dan boshlanadi<br>• <strong>2-smena</strong>: 13:00 dan boshlanadi<br><br>Har bir dars 45 daqiqa davom etadi, tanaffuslar 10-20 daqiqa. Aniq smena va sinflar haqida ma'lumotni 'Dars Jadvali' bo'limidan olishingiz mumkin.",
+                category: "schedule",
+                date: "08.10.2023",
+                views: 423,
+                helpful: 389
+            },
+            {
+                id: 5,
+                question: "Maktab formasi qayerdan sotib olinadi?",
+                answer: "Maktab formasini quyidagi manzillardan sotib olishingiz mumkin:<br><br>1. <strong>Maktabning o'z do'koni</strong>: Dushanba-Juma 8:00-16:00<br>2. <strong>\"O'qituvchi\" do'koni</strong>: Shahar markazida<br>3. <strong>Onlayn buyurtma</strong>: maktab.uz/school-uniform saytidan<br><br>Forma narxi: 250,000 so'mdan boshlanadi. To'lovni naqd yoki kartadan amalga oshirishingiz mumkin.",
+                category: "payment",
+                date: "05.10.2023",
+                views: 198,
+                helpful: 167
+            },
+            {
+                id: 6,
+                question: "Kutubxona qachon ochiq?",
+                answer: "Maktab kutubxonasi ish vaqtlari:<br><br>• <strong>Dushanba-Juma</strong>: 8:00 - 17:00<br>• <strong>Dam olish kunlari</strong>: 9:00 - 14:00<br>• <strong>Tushlik vaqti</strong>: 13:00 - 14:00 (yopiq)<br><br>Kutubxonada 10,000 dan ortiq kitoblar mavjud. Elektron kutubxona xizmati ham mavjud: kitob.uz",
+                category: "other",
+                date: "03.10.2023",
+                views: 156,
+                helpful: 142
+            },
+            {
+                id: 7,
+                question: "O'quvchilar uchun transport xizmati bormi?",
+                answer: "Ha, maktabimizda o'quvchilar uchun transport xizmati mavjud:<br><br>• <strong>Avtobus marshrutlari</strong>: 5 ta yo'nalish bo'yicha<br>• <strong>Harakat vaqti</strong>: 7:00-8:00 va 14:00-15:00<br>• <strong>Oylik to'lov</strong>: 150,000 so'm<br>• <strong>Ro'yxatdan o'tish</strong>: Ma'muriyatga murojaat qilish kerak<br><br>Transport xavfsizligi uchun har bir avtobusda kuzatuv kameralari o'rnatilgan.",
+                category: "other",
+                date: "01.10.2023",
+                views: 231,
+                helpful: 210
+            },
+            {
+                id: 8,
+                question: "Qanday hollarda darsga kechikishga ruxsat beriladi?",
+                answer: "Quyidagi hollarda darsga kechikishga ruxsat beriladi:<br><br>1. Tibbiy sabablar (shifokor qayd etgan hollarda)<br>2. Oila sabablari (otasining/onasining ishi bilan bog'liq)<br>3. Favqulodda vaziyatlar (ob-havo, transport muammolari)<br><br>Kechikish uchun ota-onalardan yozma ariza talab qilinadi. Doimiy kechikishlar intizomiy choralarni keltirib chiqaradi.",
+                category: "documents",
+                date: "28.09.2023",
+                views: 189,
+                helpful: 165
+            },
+            {
+                id: 9,
+                question: "O'quvchilarga tibbiy yordam qanday ko'rsatiladi?",
+                answer: "Maktabimizda quyidagi tibbiy xizmatlar mavjud:<br><br>• <strong>Hamshira kabineti</strong>: Kun bo'yi ishlaydi<br>• <strong>Tez tibbiy yordam</strong>: 103 raqamiga bog'lanish<br>• <strong>Dori-darmonlar</strong>: Asosiy dori vositalari mavjud<br>• <strong>Profilaktik tekshiruvlar</strong>: Har chorakda o'tkaziladi<br><br>Agar o'quvchining doriga allergiyasi bo'lsa, ota-onalar bu haqda ogohlantirishlari shart.",
+                category: "other",
+                date: "25.09.2023",
+                views: 145,
+                helpful: 132
+            },
+            {
+                id: 10,
+                question: "Stipendiya qanday olinadi?",
+                answer: "Stipendiya olish uchun quyidagi shartlarni bajarish kerak:<br><br>1. Barcha fanlardan o'rtacha baho 4.5 dan yuqori bo'lishi<br>2. Intizomiy qoidalarga qat'iy rioya qilish<br>3. Maktab tadbirlarida faol ishtirok etish<br>4. Olimpiada va musobaqalarda qatnashish<br><br>Stipendiya miqdori: 500,000 so'm. Har chorakda qayta baholanadi.",
+                category: "payment",
+                date: "22.09.2023",
+                views: 278,
+                helpful: 254
+            }
+        ];
+
+        // Yangi savollar saqlash uchun (simulyatsiya)
+        let newQuestions = [];
+
+        // DOM elementlari
+        const faqContainer = document.getElementById('faqContainer');
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const searchInput = document.getElementById('searchInput');
+        const askForm = document.getElementById('askForm');
+        const adminNotification = document.getElementById('adminNotification');
+        const notificationMessage = document.getElementById('notificationMessage');
+        const totalQuestionsElement = document.getElementById('totalQuestions');
+        const answeredQuestionsElement = document.getElementById('answeredQuestions');
+
+        // Statistikani yangilash
+        totalQuestionsElement.textContent = faqData.length;
+        answeredQuestionsElement.textContent = faqData.length;
+
+        // FAQ elementlarini chiqarish
+        function displayFAQs(category = 'all', searchQuery = '') {
+            faqContainer.innerHTML = '';
+
+            let filteredFAQs = faqData;
+
+            // Kategoriya bo'yicha filtr
+            if (category !== 'all') {
+                filteredFAQs = filteredFAQs.filter(faq => faq.category === category);
+            }
+
+            // Qidiruv bo'yicha filtr
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filteredFAQs = filteredFAQs.filter(faq =>
+                    faq.question.toLowerCase().includes(query) ||
+                    faq.answer.toLowerCase().includes(query)
+                );
+            }
+
+            if (filteredFAQs.length === 0) {
+                faqContainer.innerHTML = `
+                    <div class="faq-item" style="text-align: center; padding: 50px;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3 style="color: #7f8c8d;">Savol topilmadi</h3>
+                        <p style="color: #95a5a6;">Siz qidirgan ma'lumot bo'yicha savol topilmadi. Yangi savol berishingiz mumkin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredFAQs.forEach(faq => {
+                const faqItem = document.createElement('div');
+                faqItem.className = 'faq-item';
+                faqItem.innerHTML = `
+                    <div class="faq-question" data-id="${faq.id}">
+                        <div class="question-text">${faq.question}</div>
+                        <div class="question-meta">
+                            <span class="question-category">${getCategoryName(faq.category)}</span>
+                            <i class="fas fa-chevron-down question-icon"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer" id="answer-${faq.id}">
+                        <div class="answer-content">${faq.answer}</div>
+                        <div class="answer-meta">
+                            <span><i class="far fa-calendar"></i> ${faq.date}</span>
+                            <span><i class="far fa-eye"></i> ${faq.views} ko'rish</span>
+                            <span><i class="fas fa-thumbs-up"></i> ${faq.helpful} foydali</span>
+                        </div>
+                    </div>
+                `;
+
+                faqContainer.appendChild(faqItem);
+            });
+
+            // FAQ ochish/yopish funksiyasini qo'shish
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', function () {
+                    const answerId = this.getAttribute('data-id');
+                    const answerElement = document.getElementById(`answer-${answerId}`);
+                    const isActive = this.classList.contains('active');
+
+                    // Barcha FAQ'larni yopish
+                    document.querySelectorAll('.faq-question').forEach(q => {
+                        q.classList.remove('active');
+                    });
+                    document.querySelectorAll('.faq-answer').forEach(a => {
+                        a.classList.remove('active');
+                    });
+
+                    // Faqat tanlangan FAQ'ni ochish
+                    if (!isActive) {
+                        this.classList.add('active');
+                        answerElement.classList.add('active');
+
+                        // Ko'rishlar sonini oshirish (simulyatsiya)
+                        const faqId = parseInt(answerId);
+                        const faqIndex = faqData.findIndex(f => f.id === faqId);
+                        if (faqIndex !== -1) {
+                            faqData[faqIndex].views++;
+                        }
+                    }
+                });
+            });
+        }
+
+        // Kategoriya nomini olish
+        function getCategoryName(category) {
+            const categories = {
+                'admission': 'Qabul',
+                'schedule': 'Dars Jadvali',
+                'documents': 'Hujjatlar',
+                'payment': "To'lovlar",
+                'other': 'Boshqalar'
+            };
+            return categories[category] || category;
+        }
+
+        // Kategoriya tablariga hodisa qo'shish
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const category = tab.getAttribute('data-category');
+                const searchQuery = searchInput.value;
+                displayFAQs(category, searchQuery);
+            });
+        });
+
+        // Qidiruv inputiga hodisa qo'shish
+        searchInput.addEventListener('input', () => {
+            const activeTab = document.querySelector('.category-tab.active');
+            const category = activeTab ? activeTab.getAttribute('data-category') : 'all';
+            const searchQuery = searchInput.value;
+            displayFAQs(category, searchQuery);
+        });
+
+        // Yangi savol formasi
+        askForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const userName = document.getElementById('userName').value;
+            const userEmail = document.getElementById('userEmail').value;
+            const questionCategory = document.getElementById('questionCategory').value;
+            const questionText = document.getElementById('questionText').value;
+
+            // Yangi savol yaratish
+            const newQuestion = {
+                id: faqData.length + newQuestions.length + 1,
+                question: questionText,
+                answer: "Savolingiz qabul qilindi. Administrator tez orada javob beradi.",
+                category: questionCategory,
+                date: new Date().toLocaleDateString('uz-UZ'),
+                views: 0,
+                helpful: 0,
+                user: userName,
+                email: userEmail,
+                status: 'pending'
+            };
+
+            // Yangi savollarga qo'shish
+            newQuestions.push(newQuestion);
+
+            // Administrator uchun bildirishnoma
+            notificationMessage.textContent = `${userName} yangi savol qoldirdi: "${questionText.substring(0, 50)}..."`;
+            adminNotification.classList.add('show');
+
+            // Formani tozalash
+            askForm.reset();
+
+            // 5 soniya davomida bildirishnomani ko'rsatish
+            setTimeout(() => {
+                adminNotification.classList.remove('show');
+            }, 5000);
+
+            // Savollar sonini yangilash
+            totalQuestionsElement.textContent = faqData.length + newQuestions.length;
+
+            // Foydalanuvchiga muvaffaqqiyat xabari
+            alert('Savolingiz qabul qilindi! Tez orada javob beramiz.');
+        });
+
+        // Dastlabki FAQ'larni chiqarish
+        displayFAQs();
+
+        // Sayt yuklanganda animatsiya
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+
+            // Har bir FAQ'ga tasodifiy ko'rishlar qo'shish (simulyatsiya)
+            setInterval(() => {
+                const randomIndex = Math.floor(Math.random() * faqData.length);
+                if (faqData[randomIndex]) {
+                    faqData[randomIndex].views += Math.floor(Math.random() * 5) + 1;
+                }
+            }, 30000);
+        });
+    </script>
+</body>
+
+</html>

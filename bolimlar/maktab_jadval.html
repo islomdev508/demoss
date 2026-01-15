@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dars Jadvali - 5-11 Sinf</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --warning: #f1c40f;
+            --danger: #e74c3c;
+            --info: #9b59b6;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gradient: linear-gradient(135deg, #2c3e50, #4a6491);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header styles */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-30px, -30px) rotate(360deg);
+            }
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Grade selector */
+        .grade-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .grade-btn {
+            padding: 12px 25px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .grade-btn i {
+            font-size: 1.1rem;
+        }
+
+        .grade-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .grade-btn.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Week selector */
+        .week-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .week-day {
+            padding: 12px 25px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 120px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .week-day:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .week-day.active {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        /* Schedule container */
+        .schedule-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .schedule-header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .schedule-header h2 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .current-grade {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+
+        /* Schedule table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .schedule-table thead {
+            background: #f8f9fa;
+        }
+
+        .schedule-table th {
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 2px solid #eee;
+            font-size: 1.1rem;
+        }
+
+        .schedule-table td {
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .schedule-table tr:hover td {
+            background-color: #f9f9f9;
+        }
+
+        .lesson-time {
+            font-weight: 600;
+            color: var(--primary);
+            background: #f8f9fa;
+            width: 120px;
+        }
+
+        .lesson-cell {
+            vertical-align: top;
+            cursor: pointer;
+        }
+
+        .lesson-cell:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .subject {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .teacher {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .room {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 600;
+            background: rgba(52, 152, 219, 0.1);
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Subject colors */
+        .mathematics {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--danger);
+        }
+
+        .language {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .science {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--success);
+        }
+
+        .history {
+            background-color: rgba(155, 89, 182, 0.1);
+            border-left: 4px solid var(--info);
+        }
+
+        .english {
+            background-color: rgba(241, 196, 15, 0.1);
+            border-left: 4px solid var(--warning);
+        }
+
+        .art {
+            background-color: rgba(230, 126, 34, 0.1);
+            border-left: 4px solid #e67e22;
+        }
+
+        .pe {
+            background-color: rgba(22, 160, 133, 0.1);
+            border-left: 4px solid #16a085;
+        }
+
+        .tech {
+            background-color: rgba(192, 57, 43, 0.1);
+            border-left: 4px solid #c0392b;
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-link:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .schedule-table {
+                font-size: 0.9rem;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 15px 10px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .schedule-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .grade-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .grade-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .week-selector {
+                flex-wrap: wrap;
+            }
+
+            .week-day {
+                min-width: 100px;
+                padding: 10px 15px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 25px 15px;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .week-day {
+                min-width: 80px;
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+
+            .schedule-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">📚</div>
+            <h1>Maktab Dars Jadvali</h1>
+            <p class="subtitle">5-sinfdan 11-sinfgacha barcha sinflar uchun haftalik dars jadvali</p>
+        </header>
+
+        <div class="grade-selector">
+            <button class="grade-btn active" data-grade="5">
+                <i class="fas fa-graduation-cap"></i> 5-sinf
+            </button>
+            <button class="grade-btn" data-grade="6">
+                <i class="fas fa-graduation-cap"></i> 6-sinf
+            </button>
+            <button class="grade-btn" data-grade="7">
+                <i class="fas fa-graduation-cap"></i> 7-sinf
+            </button>
+            <button class="grade-btn" data-grade="8">
+                <i class="fas fa-graduation-cap"></i> 8-sinf
+            </button>
+            <button class="grade-btn" data-grade="9">
+                <i class="fas fa-graduation-cap"></i> 9-sinf
+            </button>
+            <button class="grade-btn" data-grade="10">
+                <i class="fas fa-graduation-cap"></i> 10-sinf
+            </button>
+            <button class="grade-btn" data-grade="11">
+                <i class="fas fa-graduation-cap"></i> 11-sinf
+            </button>
+        </div>
+
+        <div class="week-selector">
+            <div class="week-day active" data-day="1">Dushanba</div>
+            <div class="week-day" data-day="2">Seshanba</div>
+            <div class="week-day" data-day="3">Chorshanba</div>
+            <div class="week-day" data-day="4">Payshanba</div>
+            <div class="week-day" data-day="5">Juma</div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color"
+                    style="background-color: rgba(231, 76, 60, 0.1); border-left: 4px solid var(--danger);"></div>
+                <span>Matematika</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color"
+                    style="background-color: rgba(52, 152, 219, 0.1); border-left: 4px solid var(--secondary);"></div>
+                <span>Ona tili</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color"
+                    style="background-color: rgba(46, 204, 113, 0.1); border-left: 4px solid var(--success);"></div>
+                <span>Tabiiy fan</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color"
+                    style="background-color: rgba(155, 89, 182, 0.1); border-left: 4px solid var(--info);"></div>
+                <span>Tarix</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color"
+                    style="background-color: rgba(241, 196, 15, 0.1); border-left: 4px solid var(--warning);"></div>
+                <span>Ingliz tili</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color"
+                    style="background-color: rgba(230, 126, 34, 0.1); border-left: 4px solid #e67e22;"></div>
+                <span>Tasviriy san'at</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color"
+                    style="background-color: rgba(22, 160, 133, 0.1); border-left: 4px solid #16a085;"></div>
+                <span>Jismoniy tarbiya</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color"
+                    style="background-color: rgba(192, 57, 43, 0.1); border-left: 4px solid #c0392b;"></div>
+                <span>Informatika</span>
+            </div>
+        </div>
+
+        <div class="schedule-container">
+            <div class="schedule-header">
+                <h2><i class="fas fa-calendar-alt"></i> Dars Jadvali</h2>
+                <div class="current-grade">5-sinf</div>
+            </div>
+
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Vaqti</th>
+                        <th>Dushanba</th>
+                        <th>Seshanba</th>
+                        <th>Chorshanba</th>
+                        <th>Payshanba</th>
+                        <th>Juma</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody">
+                    <!-- Dars jadvali JavaScript orqali yuklanadi -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>© 2023 Maktab Dars Jadvali Tizimi. Barcha huquqlar himoyalangan.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Dars jadvali har hafta yangilanadi</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Bosh sahifa</a>
+                <a href="#" class="footer-link">O'qituvchilar</a>
+                <a href="#" class="footer-link">Sinf rahbarlari</a>
+                <a href="#" class="footer-link">Yordam</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Dars vaqtlari
+        const lessonTimes = [
+            { number: 1, time: "8:00 - 8:45" },
+            { number: 2, time: "9:00 - 9:45" },
+            { number: 3, time: "10:00 - 10:45" },
+            { number: 4, time: "11:00 - 11:45" },
+            { number: 5, time: "12:00 - 12:45" },
+            { number: 6, time: "13:00 - 13:45" },
+            { number: 7, time: "14:00 - 14:45" },
+            { number: 8, time: "15:00 - 15:45" }
+        ];
+
+        // Barcha sinflar uchun dars jadvallari
+        const schedules = {
+            // 5-sinf dars jadvali
+            5: {
+                1: [ // Dushanba
+                    { subject: "Ona tili", teacher: "Xolida Ahmedova", room: "101", type: "language" },
+                    { subject: "Matematika", teacher: "Shavkat Ismoilov", room: "102", type: "mathematics" },
+                    { subject: "Tabiiy fan", teacher: "Zarina Yusupova", room: "103", type: "science" },
+                    { subject: "Ingliz tili", teacher: "Dilnoza Karimova", room: "104", type: "english" },
+                    { subject: "Tasviriy san'at", teacher: "Rashid Nosirov", room: "105", type: "art" },
+                    { subject: "Jismoniy tarbiya", teacher: "Bekzod Abdurahmonov", room: "Sport zal", type: "pe" },
+                    { subject: "Tarbiya", teacher: "Gulnora Xodjayeva", room: "101", type: "history" },
+                    { subject: "Musiqa", teacher: "Feruza Saidova", room: "Musiqa xonasi", type: "art" }
+                ],
+                2: [ // Seshanba
+                    { subject: "Matematika", teacher: "Shavkat Ismoilov", room: "102", type: "mathematics" },
+                    { subject: "Ona tili", teacher: "Xolida Ahmedova", room: "101", type: "language" },
+                    { subject: "Tarix", teacher: "Javlon Orifov", room: "106", type: "history" },
+                    { subject: "Ingliz tili", teacher: "Dilnoza Karimova", room: "104", type: "english" },
+                    { subject: "Informatika", teacher: "Akmal Toshpulatov", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Jismoniy tarbiya", teacher: "Bekzod Abdurahmonov", room: "Sport zal", type: "pe" },
+                    { subject: "Tabiiy fan", teacher: "Zarina Yusupova", room: "103", type: "science" },
+                    { subject: "Tarbiya", teacher: "Gulnora Xodjayeva", room: "101", type: "history" }
+                ],
+                3: [ // Chorshanba
+                    { subject: "Tabiiy fan", teacher: "Zarina Yusupova", room: "103", type: "science" },
+                    { subject: "Matematika", teacher: "Shavkat Ismoilov", room: "102", type: "mathematics" },
+                    { subject: "Ona tili", teacher: "Xolida Ahmedova", room: "101", type: "language" },
+                    { subject: "Tasviriy san'at", teacher: "Rashid Nosirov", room: "105", type: "art" },
+                    { subject: "Tarix", teacher: "Javlon Orifov", room: "106", type: "history" },
+                    { subject: "Ingliz tili", teacher: "Dilnoza Karimova", room: "104", type: "english" },
+                    { subject: "Musiqa", teacher: "Feruza Saidova", room: "Musiqa xonasi", type: "art" },
+                    { subject: "Informatika", teacher: "Akmal Toshpulatov", room: "Kompyuter xonasi", type: "tech" }
+                ],
+                4: [ // Payshanba
+                    { subject: "Ingliz tili", teacher: "Dilnoza Karimova", room: "104", type: "english" },
+                    { subject: "Ona tili", teacher: "Xolida Ahmedova", room: "101", type: "language" },
+                    { subject: "Matematika", teacher: "Shavkat Ismoilov", room: "102", type: "mathematics" },
+                    { subject: "Tabiiy fan", teacher: "Zarina Yusupova", room: "103", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Bekzod Abdurahmonov", room: "Sport zal", type: "pe" },
+                    { subject: "Tarix", teacher: "Javlon Orifov", room: "106", type: "history" },
+                    { subject: "Tarbiya", teacher: "Gulnora Xodjayeva", room: "101", type: "history" },
+                    { subject: "Tasviriy san'at", teacher: "Rashid Nosirov", room: "105", type: "art" }
+                ],
+                5: [ // Juma
+                    { subject: "Matematika", teacher: "Shavkat Ismoilov", room: "102", type: "mathematics" },
+                    { subject: "Tabiiy fan", teacher: "Zarina Yusupova", room: "103", type: "science" },
+                    { subject: "Ona tili", teacher: "Xolida Ahmedova", room: "101", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Dilnoza Karimova", room: "104", type: "english" },
+                    { subject: "Informatika", teacher: "Akmal Toshpulatov", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Tarix", teacher: "Javlon Orifov", room: "106", type: "history" },
+                    { subject: "Musiqa", teacher: "Feruza Saidova", room: "Musiqa xonasi", type: "art" },
+                    { subject: "Jismoniy tarbiya", teacher: "Bekzod Abdurahmonov", room: "Sport zal", type: "pe" }
+                ]
+            },
+
+            // 6-sinf dars jadvali
+            6: {
+                1: [
+                    { subject: "Ona tili", teacher: "Dilbar Xasanova", room: "201", type: "language" },
+                    { subject: "Matematika", teacher: "Rustam Qodirov", room: "202", type: "mathematics" },
+                    { subject: "Biologiya", teacher: "Nilufar Ismoilova", room: "203", type: "science" },
+                    { subject: "Ingliz tili", teacher: "Laylo Tursunova", room: "204", type: "english" },
+                    { subject: "Geografiya", teacher: "Samandar Jalilov", room: "205", type: "history" },
+                    { subject: "Jismoniy tarbiya", teacher: "Jahongir Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Tarbiya", teacher: "Dilrabo Xakimova", room: "201", type: "history" },
+                    { subject: "Informatika", teacher: "Shoxrux Asqarov", room: "Kompyuter xonasi", type: "tech" }
+                ],
+                2: [
+                    { subject: "Matematika", teacher: "Rustam Qodirov", room: "202", type: "mathematics" },
+                    { subject: "Ona tili", teacher: "Dilbar Xasanova", room: "201", type: "language" },
+                    { subject: "Tarix", teacher: "Bahrom Sultonov", room: "206", type: "history" },
+                    { subject: "Ingliz tili", teacher: "Laylo Tursunova", room: "204", type: "english" },
+                    { subject: "Tasviriy san'at", teacher: "Farhod Abdullayev", room: "207", type: "art" },
+                    { subject: "Jismoniy tarbiya", teacher: "Jahongir Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Biologiya", teacher: "Nilufar Ismoilova", room: "203", type: "science" },
+                    { subject: "Musiqa", teacher: "Gulchexra Nurmatova", room: "Musiqa xonasi", type: "art" }
+                ],
+                3: [
+                    { subject: "Biologiya", teacher: "Nilufar Ismoilova", room: "203", type: "science" },
+                    { subject: "Matematika", teacher: "Rustam Qodirov", room: "202", type: "mathematics" },
+                    { subject: "Ona tili", teacher: "Dilbar Xasanova", room: "201", type: "language" },
+                    { subject: "Geografiya", teacher: "Samandar Jalilov", room: "205", type: "history" },
+                    { subject: "Tarix", teacher: "Bahrom Sultonov", room: "206", type: "history" },
+                    { subject: "Ingliz tili", teacher: "Laylo Tursunova", room: "204", type: "english" },
+                    { subject: "Informatika", teacher: "Shoxrux Asqarov", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Tarbiya", teacher: "Dilrabo Xakimova", room: "201", type: "history" }
+                ],
+                4: [
+                    { subject: "Ingliz tili", teacher: "Laylo Tursunova", room: "204", type: "english" },
+                    { subject: "Ona tili", teacher: "Dilbar Xasanova", room: "201", type: "language" },
+                    { subject: "Matematika", teacher: "Rustam Qodirov", room: "202", type: "mathematics" },
+                    { subject: "Biologiya", teacher: "Nilufar Ismoilova", room: "203", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Jahongir Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Tarix", teacher: "Bahrom Sultonov", room: "206", type: "history" },
+                    { subject: "Tasviriy san'at", teacher: "Farhod Abdullayev", room: "207", type: "art" },
+                    { subject: "Musiqa", teacher: "Gulchexra Nurmatova", room: "Musiqa xonasi", type: "art" }
+                ],
+                5: [
+                    { subject: "Matematika", teacher: "Rustam Qodirov", room: "202", type: "mathematics" },
+                    { subject: "Biologiya", teacher: "Nilufar Ismoilova", room: "203", type: "science" },
+                    { subject: "Ona tili", teacher: "Dilbar Xasanova", room: "201", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Laylo Tursunova", room: "204", type: "english" },
+                    { subject: "Geografiya", teacher: "Samandar Jalilov", room: "205", type: "history" },
+                    { subject: "Informatika", teacher: "Shoxrux Asqarov", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Jismoniy tarbiya", teacher: "Jahongir Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Tarbiya", teacher: "Dilrabo Xakimova", room: "201", type: "history" }
+                ]
+            },
+
+            // 7-sinf dars jadvali (boshqa sinflar uchun ham xuddi shu formatda davom etadi)
+            7: {
+                1: [
+                    { subject: "Algebra", teacher: "Azamat Yusupov", room: "301", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Ravshan Xolmatov", room: "302", type: "science" },
+                    { subject: "Ona tili", teacher: "Madina Qobilova", room: "303", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Sarvar Abduraxmonov", room: "304", type: "english" },
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "305", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Oybek To'xtayev", room: "Sport zal", type: "pe" },
+                    { subject: "Informatika", teacher: "Jasur Mirzayev", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Tarbiya", teacher: "Feruza Xolmirzayeva", room: "303", type: "history" }
+                ],
+                2: [
+                    { subject: "Geometriya", teacher: "Azamat Yusupov", room: "301", type: "mathematics" },
+                    { subject: "Ona tili", teacher: "Madina Qobilova", room: "303", type: "language" },
+                    { subject: "Fizika", teacher: "Ravshan Xolmatov", room: "302", type: "science" },
+                    { subject: "Adabiyot", teacher: "Shoxista Nazarova", room: "306", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Sarvar Abduraxmonov", room: "304", type: "english" },
+                    { subject: "Tarix", teacher: "Jamshid Baxromov", room: "307", type: "history" },
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "305", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Oybek To'xtayev", room: "Sport zal", type: "pe" }
+                ],
+                3: [
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "305", type: "science" },
+                    { subject: "Algebra", teacher: "Azamat Yusupov", room: "301", type: "mathematics" },
+                    { subject: "Adabiyot", teacher: "Shoxista Nazarova", room: "306", type: "language" },
+                    { subject: "Fizika", teacher: "Ravshan Xolmatov", room: "302", type: "science" },
+                    { subject: "Ingliz tili", teacher: "Sarvar Abduraxmonov", room: "304", type: "english" },
+                    { subject: "Informatika", teacher: "Jasur Mirzayev", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Geografiya", teacher: "Ulug'bek Orifov", room: "308", type: "history" },
+                    { subject: "Tarbiya", teacher: "Feruza Xolmirzayeva", room: "303", type: "history" }
+                ],
+                4: [
+                    { subject: "Ingliz tili", teacher: "Sarvar Abduraxmonov", room: "304", type: "english" },
+                    { subject: "Algebra", teacher: "Azamat Yusupov", room: "301", type: "mathematics" },
+                    { subject: "Geometriya", teacher: "Azamat Yusupov", room: "301", type: "mathematics" },
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "305", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Oybek To'xtayev", room: "Sport zal", type: "pe" },
+                    { subject: "Fizika", teacher: "Ravshan Xolmatov", room: "302", type: "science" },
+                    { subject: "Adabiyot", teacher: "Shoxista Nazarova", room: "306", type: "language" },
+                    { subject: "Tasviriy san'at", teacher: "Baxrom Ismoilov", room: "309", type: "art" }
+                ],
+                5: [
+                    { subject: "Geometriya", teacher: "Azamat Yusupov", room: "301", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Ravshan Xolmatov", room: "302", type: "science" },
+                    { subject: "Ona tili", teacher: "Madina Qobilova", room: "303", type: "language" },
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "305", type: "science" },
+                    { subject: "Informatika", teacher: "Jasur Mirzayev", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Adabiyot", teacher: "Shoxista Nazarova", room: "306", type: "language" },
+                    { subject: "Jismoniy tarbiya", teacher: "Oybek To'xtayev", room: "Sport zal", type: "pe" },
+                    { subject: "Tarix", teacher: "Jamshid Baxromov", room: "307", type: "history" }
+                ]
+            },
+
+            // 8-sinf dars jadvali
+            8: {
+                1: [
+                    { subject: "Algebra", teacher: "Shuhrat Mamatov", room: "401", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "402", type: "science" },
+                    { subject: "Ona tili", teacher: "Nigora Xolmatova", room: "403", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Kamola Yusupova", room: "404", type: "english" },
+                    { subject: "Kimyo", teacher: "Sevara Abdurahimova", room: "405", type: "science" },
+                    { subject: "Biologiya", teacher: "Lola Toshpulatova", room: "406", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Rustam Hamidov", room: "Sport zal", type: "pe" },
+                    { subject: "Informatika", teacher: "Shoxrux Asqarov", room: "Kompyuter xonasi", type: "tech" }
+                ],
+                2: [
+                    { subject: "Geometriya", teacher: "Shuhrat Mamatov", room: "401", type: "mathematics" },
+                    { subject: "Ona tili", teacher: "Nigora Xolmatova", room: "403", type: "language" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "402", type: "science" },
+                    { subject: "Adabiyot", teacher: "Dilnoza Qodirova", room: "407", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Kamola Yusupova", room: "404", type: "english" },
+                    { subject: "Tarix", teacher: "Farxod Sadirov", room: "408", type: "history" },
+                    { subject: "Kimyo", teacher: "Sevara Abdurahimova", room: "405", type: "science" },
+                    { subject: "Geografiya", teacher: "Samandar Jalilov", room: "409", type: "history" }
+                ],
+                3: [
+                    { subject: "Kimyo", teacher: "Sevara Abdurahimova", room: "405", type: "science" },
+                    { subject: "Algebra", teacher: "Shuhrat Mamatov", room: "401", type: "mathematics" },
+                    { subject: "Adabiyot", teacher: "Dilnoza Qodirova", room: "407", type: "language" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "402", type: "science" },
+                    { subject: "Ingliz tili", teacher: "Kamola Yusupova", room: "404", type: "english" },
+                    { subject: "Biologiya", teacher: "Lola Toshpulatova", room: "406", type: "science" },
+                    { subject: "Informatika", teacher: "Shoxrux Asqarov", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Jismoniy tarbiya", teacher: "Rustam Hamidov", room: "Sport zal", type: "pe" }
+                ],
+                4: [
+                    { subject: "Ingliz tili", teacher: "Kamola Yusupova", room: "404", type: "english" },
+                    { subject: "Algebra", teacher: "Shuhrat Mamatov", room: "401", type: "mathematics" },
+                    { subject: "Geometriya", teacher: "Shuhrat Mamatov", room: "401", type: "mathematics" },
+                    { subject: "Kimyo", teacher: "Sevara Abdurahimova", room: "405", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Rustam Hamidov", room: "Sport zal", type: "pe" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "402", type: "science" },
+                    { subject: "Adabiyot", teacher: "Dilnoza Qodirova", room: "407", type: "language" },
+                    { subject: "Tarix", teacher: "Farxod Sadirov", room: "408", type: "history" }
+                ],
+                5: [
+                    { subject: "Geometriya", teacher: "Shuhrat Mamatov", room: "401", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "402", type: "science" },
+                    { subject: "Ona tili", teacher: "Nigora Xolmatova", room: "403", type: "language" },
+                    { subject: "Kimyo", teacher: "Sevara Abdurahimova", room: "405", type: "science" },
+                    { subject: "Informatika", teacher: "Shoxrux Asqarov", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Biologiya", teacher: "Lola Toshpulatova", room: "406", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Rustam Hamidov", room: "Sport zal", type: "pe" },
+                    { subject: "Geografiya", teacher: "Samandar Jalilov", room: "409", type: "history" }
+                ]
+            },
+
+            // 9-sinf dars jadvali
+            9: {
+                1: [
+                    { subject: "Algebra", teacher: "Temur Qurbonov", room: "501", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Fazliddin Nurmatov", room: "502", type: "science" },
+                    { subject: "Ona tili", teacher: "Maftuna Xolmirzayeva", room: "503", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Shahnoza Rasulova", room: "504", type: "english" },
+                    { subject: "Kimyo", teacher: "Dilbar Abdurahmonova", room: "505", type: "science" },
+                    { subject: "Biologiya", teacher: "Muhlisa Turg'unova", room: "506", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Aziz Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Informatika", teacher: "Jasur Mirzayev", room: "Kompyuter xonasi", type: "tech" }
+                ],
+                2: [
+                    { subject: "Geometriya", teacher: "Temur Qurbonov", room: "501", type: "mathematics" },
+                    { subject: "Ona tili", teacher: "Maftuna Xolmirzayeva", room: "503", type: "language" },
+                    { subject: "Fizika", teacher: "Fazliddin Nurmatov", room: "502", type: "science" },
+                    { subject: "Adabiyot", teacher: "Gulnora Xamidova", room: "507", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Shahnoza Rasulova", room: "504", type: "english" },
+                    { subject: "Tarix", teacher: "Bahrom Sultonov", room: "508", type: "history" },
+                    { subject: "Kimyo", teacher: "Dilbar Abdurahmonova", room: "505", type: "science" },
+                    { subject: "Geografiya", teacher: "Ulug'bek Orifov", room: "509", type: "history" }
+                ],
+                3: [
+                    { subject: "Kimyo", teacher: "Dilbar Abdurahmonova", room: "505", type: "science" },
+                    { subject: "Algebra", teacher: "Temur Qurbonov", room: "501", type: "mathematics" },
+                    { subject: "Adabiyot", teacher: "Gulnora Xamidova", room: "507", type: "language" },
+                    { subject: "Fizika", teacher: "Fazliddin Nurmatov", room: "502", type: "science" },
+                    { subject: "Ingliz tili", teacher: "Shahnoza Rasulova", room: "504", type: "english" },
+                    { subject: "Biologiya", teacher: "Muhlisa Turg'unova", room: "506", type: "science" },
+                    { subject: "Informatika", teacher: "Jasur Mirzayev", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Jismoniy tarbiya", teacher: "Aziz Boltayev", room: "Sport zal", type: "pe" }
+                ],
+                4: [
+                    { subject: "Ingliz tili", teacher: "Shahnoza Rasulova", room: "504", type: "english" },
+                    { subject: "Algebra", teacher: "Temur Qurbonov", room: "501", type: "mathematics" },
+                    { subject: "Geometriya", teacher: "Temur Qurbonov", room: "501", type: "mathematics" },
+                    { subject: "Kimyo", teacher: "Dilbar Abdurahmonova", room: "505", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Aziz Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Fizika", teacher: "Fazliddin Nurmatov", room: "502", type: "science" },
+                    { subject: "Adabiyot", teacher: "Gulnora Xamidova", room: "507", type: "language" },
+                    { subject: "Tarix", teacher: "Bahrom Sultonov", room: "508", type: "history" }
+                ],
+                5: [
+                    { subject: "Geometriya", teacher: "Temur Qurbonov", room: "501", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Fazliddin Nurmatov", room: "502", type: "science" },
+                    { subject: "Ona tili", teacher: "Maftuna Xolmirzayeva", room: "503", type: "language" },
+                    { subject: "Kimyo", teacher: "Dilbar Abdurahmonova", room: "505", type: "science" },
+                    { subject: "Informatika", teacher: "Jasur Mirzayev", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Biologiya", teacher: "Muhlisa Turg'unova", room: "506", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Aziz Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Geografiya", teacher: "Ulug'bek Orifov", room: "509", type: "history" }
+                ]
+            },
+
+            // 10-sinf dars jadvali
+            10: {
+                1: [
+                    { subject: "Algebra va analiz asoslari", teacher: "Jahongir Xolmatov", room: "601", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Shavkat Toshpulatov", room: "602", type: "science" },
+                    { subject: "Ona tili", teacher: "Ziyoda Nosirova", room: "603", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Nodira Karimova", room: "604", type: "english" },
+                    { subject: "Umumiy kimyo", teacher: "Gulchexra Yusupova", room: "605", type: "science" },
+                    { subject: "Biologiya", teacher: "Muhayyo Xasanova", room: "606", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Sherzod Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Informatika", teacher: "Akmal Toshpulatov", room: "Kompyuter xonasi", type: "tech" }
+                ],
+                2: [
+                    { subject: "Geometriya", teacher: "Jahongir Xolmatov", room: "601", type: "mathematics" },
+                    { subject: "Ona tili", teacher: "Ziyoda Nosirova", room: "603", type: "language" },
+                    { subject: "Fizika", teacher: "Shavkat Toshpulatov", room: "602", type: "science" },
+                    { subject: "Adabiyot", teacher: "Dilrabo Qodirova", room: "607", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Nodira Karimova", room: "604", type: "english" },
+                    { subject: "Tarix", teacher: "Jamshid Baxromov", room: "608", type: "history" },
+                    { subject: "Umumiy kimyo", teacher: "Gulchexra Yusupova", room: "605", type: "science" },
+                    { subject: "Geografiya", teacher: "Samandar Jalilov", room: "609", type: "history" }
+                ],
+                3: [
+                    { subject: "Umumiy kimyo", teacher: "Gulchexra Yusupova", room: "605", type: "science" },
+                    { subject: "Algebra", teacher: "Jahongir Xolmatov", room: "601", type: "mathematics" },
+                    { subject: "Adabiyot", teacher: "Dilrabo Qodirova", room: "607", type: "language" },
+                    { subject: "Fizika", teacher: "Shavkat Toshpulatov", room: "602", type: "science" },
+                    { subject: "Ingliz tili", teacher: "Nodira Karimova", room: "604", type: "english" },
+                    { subject: "Biologiya", teacher: "Muhayyo Xasanova", room: "606", type: "science" },
+                    { subject: "Informatika", teacher: "Akmal Toshpulatov", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Jismoniy tarbiya", teacher: "Sherzod Boltayev", room: "Sport zal", type: "pe" }
+                ],
+                4: [
+                    { subject: "Ingliz tili", teacher: "Nodira Karimova", room: "604", type: "english" },
+                    { subject: "Algebra", teacher: "Jahongir Xolmatov", room: "601", type: "mathematics" },
+                    { subject: "Geometriya", teacher: "Jahongir Xolmatov", room: "601", type: "mathematics" },
+                    { subject: "Umumiy kimyo", teacher: "Gulchexra Yusupova", room: "605", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Sherzod Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Fizika", teacher: "Shavkat Toshpulatov", room: "602", type: "science" },
+                    { subject: "Adabiyot", teacher: "Dilrabo Qodirova", room: "607", type: "language" },
+                    { subject: "Tarix", teacher: "Jamshid Baxromov", room: "608", type: "history" }
+                ],
+                5: [
+                    { subject: "Geometriya", teacher: "Jahongir Xolmatov", room: "601", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Shavkat Toshpulatov", room: "602", type: "science" },
+                    { subject: "Ona tili", teacher: "Ziyoda Nosirova", room: "603", type: "language" },
+                    { subject: "Umumiy kimyo", teacher: "Gulchexra Yusupova", room: "605", type: "science" },
+                    { subject: "Informatika", teacher: "Akmal Toshpulatov", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Biologiya", teacher: "Muhayyo Xasanova", room: "606", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Sherzod Boltayev", room: "Sport zal", type: "pe" },
+                    { subject: "Geografiya", teacher: "Samandar Jalilov", room: "609", type: "history" }
+                ]
+            },
+
+            // 11-sinf dars jadvali
+            11: {
+                1: [
+                    { subject: "Algebra va analiz asoslari", teacher: "Rustam Qodirov", room: "701", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "702", type: "science" },
+                    { subject: "Ona tili", teacher: "Madina Qobilova", room: "703", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Sarvar Abduraxmonov", room: "704", type: "english" },
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "705", type: "science" },
+                    { subject: "Biologiya", teacher: "Lola Toshpulatova", room: "706", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Bekzod Abdurahmonov", room: "Sport zal", type: "pe" },
+                    { subject: "Informatika", teacher: "Jasur Mirzayev", room: "Kompyuter xonasi", type: "tech" }
+                ],
+                2: [
+                    { subject: "Geometriya", teacher: "Rustam Qodirov", room: "701", type: "mathematics" },
+                    { subject: "Ona tili", teacher: "Madina Qobilova", room: "703", type: "language" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "702", type: "science" },
+                    { subject: "Adabiyot", teacher: "Shoxista Nazarova", room: "707", type: "language" },
+                    { subject: "Ingliz tili", teacher: "Sarvar Abduraxmonov", room: "704", type: "english" },
+                    { subject: "Tarix", teacher: "Jamshid Baxromov", room: "708", type: "history" },
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "705", type: "science" },
+                    { subject: "Jahon tarixi", teacher: "Farxod Sadirov", room: "709", type: "history" }
+                ],
+                3: [
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "705", type: "science" },
+                    { subject: "Algebra", teacher: "Rustam Qodirov", room: "701", type: "mathematics" },
+                    { subject: "Adabiyot", teacher: "Shoxista Nazarova", room: "707", type: "language" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "702", type: "science" },
+                    { subject: "Ingliz tili", teacher: "Sarvar Abduraxmonov", room: "704", type: "english" },
+                    { subject: "Biologiya", teacher: "Lola Toshpulatova", room: "706", type: "science" },
+                    { subject: "Informatika", teacher: "Jasur Mirzayev", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Iqtisodiy bilim asoslari", teacher: "Bahrom Sultonov", room: "710", type: "history" }
+                ],
+                4: [
+                    { subject: "Ingliz tili", teacher: "Sarvar Abduraxmonov", room: "704", type: "english" },
+                    { subject: "Algebra", teacher: "Rustam Qodirov", room: "701", type: "mathematics" },
+                    { subject: "Geometriya", teacher: "Rustam Qodirov", room: "701", type: "mathematics" },
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "705", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Bekzod Abdurahmonov", room: "Sport zal", type: "pe" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "702", type: "science" },
+                    { subject: "Adabiyot", teacher: "Shoxista Nazarova", room: "707", type: "language" },
+                    { subject: "Jahon tarixi", teacher: "Farxod Sadirov", room: "709", type: "history" }
+                ],
+                5: [
+                    { subject: "Geometriya", teacher: "Rustam Qodirov", room: "701", type: "mathematics" },
+                    { subject: "Fizika", teacher: "Dilshod Karimov", room: "702", type: "science" },
+                    { subject: "Ona tili", teacher: "Madina Qobilova", room: "703", type: "language" },
+                    { subject: "Kimyo", teacher: "Zulfiya Rashidova", room: "705", type: "science" },
+                    { subject: "Informatika", teacher: "Jasur Mirzayev", room: "Kompyuter xonasi", type: "tech" },
+                    { subject: "Biologiya", teacher: "Lola Toshpulatova", room: "706", type: "science" },
+                    { subject: "Jismoniy tarbiya", teacher: "Bekzod Abdurahmonov", room: "Sport zal", type: "pe" },
+                    { subject: "Iqtisodiy bilim asoslari", teacher: "Bahrom Sultonov", room: "710", type: "history" }
+                ]
+            }
+        };
+
+        // DOM elementlari
+        const scheduleBody = document.getElementById('scheduleBody');
+        const gradeButtons = document.querySelectorAll('.grade-btn');
+        const weekDays = document.querySelectorAll('.week-day');
+        const currentGradeElement = document.querySelector('.current-grade');
+
+        // Hozirgi tanlangan sinf va kun
+        let currentGrade = 5;
+        let currentDay = 1;
+
+        // Dars jadvalini chiqarish funksiyasi
+        function displaySchedule() {
+            scheduleBody.innerHTML = '';
+            const schedule = schedules[currentGrade][currentDay];
+
+            lessonTimes.forEach((timeSlot, index) => {
+                const row = document.createElement('tr');
+                const lesson = schedule[index];
+
+                row.innerHTML = `
+                    <td class="lesson-time">${timeSlot.number}</td>
+                    <td class="lesson-time">${timeSlot.time}</td>
+                    <td class="lesson-cell ${lesson.type}">
+                        <div class="subject">${lesson.subject}</div>
+                        <div class="teacher">${lesson.teacher}</div>
+                        <div class="room">${lesson.room}</div>
+                    </td>
+                `;
+
+                // Boshqa kunlar uchun darslarni qo'shish
+                for (let day = 1; day <= 5; day++) {
+                    if (day === currentDay) continue;
+
+                    const dayLesson = schedules[currentGrade][day][index];
+                    row.innerHTML += `
+                        <td class="lesson-cell ${dayLesson.type}" style="opacity: ${day === currentDay ? '1' : '0.7'}">
+                            <div class="subject">${dayLesson.subject}</div>
+                            <div class="teacher">${dayLesson.teacher}</div>
+                            <div class="room">${dayLesson.room}</div>
+                        </td>
+                    `;
+                }
+
+                scheduleBody.appendChild(row);
+            });
+
+            // Hozirgi sinfni yangilash
+            currentGradeElement.textContent = `${currentGrade}-sinf`;
+        }
+
+        // Sinf tanlash tugmalari
+        gradeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                gradeButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                currentGrade = parseInt(button.getAttribute('data-grade'));
+                displaySchedule();
+            });
+        });
+
+        // Kun tanlash tugmalari
+        weekDays.forEach(day => {
+            day.addEventListener('click', () => {
+                weekDays.forEach(d => d.classList.remove('active'));
+                day.classList.add('active');
+
+                currentDay = parseInt(day.getAttribute('data-day'));
+                displaySchedule();
+            });
+        });
+
+        // Dastlabki dars jadvalini chiqarish
+        displaySchedule();
+
+        // Har bir dars katagiga hover effekti
+        document.addEventListener('DOMContentLoaded', () => {
+            // Har 30 soniyada rang o'zgarishi
+            setInterval(() => {
+                const cells = document.querySelectorAll('.lesson-cell');
+                cells.forEach(cell => {
+                    cell.style.transform = 'scale(1.01)';
+                    setTimeout(() => {
+                        cell.style.transform = 'scale(1)';
+                    }, 300);
+                });
+            }, 30000);
+        });
+    </script>
+</body>
+
+</html>

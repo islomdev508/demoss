@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olimpiada Portali | 2-son IDUM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.3);
+            --text-main: #f1f5f9;
+            --gold: #fbce1e;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Animatsiyali Header --- */
+        .hero-section {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            position: relative;
+        }
+
+        .hero-section h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            letter-spacing: -2px;
+        }
+
+        .hero-badge {
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid var(--accent);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* --- Fanlar Grid (Interaktiv) --- */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: -100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .subject-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px var(--accent-glow);
+        }
+
+        .subject-card h3 {
+            color: var(--accent);
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        /* --- Natijalar (Glassmorphism) --- */
+        .results-box {
+            margin: 100px 0;
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .result-row:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .medal {
+            font-weight: 800;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Countdown / Call to Action --- */
+        .cta-box {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            padding: 60px;
+            border-radius: 32px;
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .cta-box h2 {
+            font-size: 2.5rem;
+            margin: 0 0 20px;
+        }
+
+        .btn-glow {
+            background: white;
+            color: #000;
+            padding: 18px 40px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-glow:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 3rem;
+            }
+
+            .results-box {
+                padding: 20px;
+            }
+
+            .result-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero-section">
+        <div class="container">
+            <span class="hero-badge">2-son Ixtisoslashtirilgan Maktab</span>
+            <h1>BILIMLAR OLIMPIADASI</h1>
+            <p style="max-width: 700px; margin: 20px auto; font-size: 1.2rem; opacity: 0.8;">
+                Zukkolik va mantiqiy fikrlash maydoni. O'z iqtidoringizni namoyon eting va maktabimiz g'oliblari
+                qatoridan joy oling.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <h3>MATEMATIKA</h3>
+                <p>Mantiqiy masalalar, olimpiada misollari va geometrik isbotlar dunyosi.</p>
+                <div style="margin-top:20px; font-weight:600; font-size:0.8rem; color:var(--accent);">54 TA G'OLIB</div>
+            </div>
+            <div class="subject-card">
+                <h3>INFORMATIKA</h3>
+                <p>Algoritmlar, dasturlash va murakkab ma'lumotlar tuzilmasi bo'yicha bellashuv.</p>
+                <div style="margin-top:20px; font-weight:600; font-size:0.8rem; color:var(--accent);">32 TA G'OLIB</div>
+            </div>
+            <div class="subject-card">
+                <h3>FIZIKA / KIMYO</h3>
+                <p>Nazariy bilimlar va amaliy laboratoriya ishlarining uyg'unligi.</p>
+                <div style="margin-top:20px; font-weight:600; font-size:0.8rem; color:var(--accent);">41 TA G'OLIB</div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h2 style="margin-top:0; font-size:2rem;">So'nggi Zafarlar</h2>
+            <div class="result-row">
+                <div>
+                    <strong>Sardor Alimov</strong>
+                    <div style="font-size: 0.8rem; opacity: 0.6;">Matematika yo'nalishi</div>
+                </div>
+                <div class="medal">🏆 1-O'RIN (RESPUBLIKA)</div>
+                <div style="opacity: 0.7;">Yanvar 2026</div>
+            </div>
+            <div class="result-row">
+                <div>
+                    <strong>Diyora Hakimi</strong>
+                    <div style="font-size: 0.8rem; opacity: 0.6;">Ingliz tili (C1)</div>
+                </div>
+                <div class="medal" style="color:#cbd5e1;">🥈 2-O'RIN (VILOYAT)</div>
+                <div style="opacity: 0.7;">Dekabr 2025</div>
+            </div>
+            <div class="result-row" style="border:none;">
+                <div>
+                    <strong>Behzod Toshpulatov</strong>
+                    <div style="font-size: 0.8rem; opacity: 0.6;">Robototexnika</div>
+                </div>
+                <div class="medal" style="color:#cd7f32;">🥉 3-O'RIN (VILOYAT)</div>
+                <div style="opacity: 0.7;">Noyabr 2025</div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h2>Tayyorgarlikni Bugundan Boshlang!</h2>
+            <p style="margin-bottom: 40px; opacity: 0.9;">Maktabimiz kutubxonasida olimpiada masalalari to'plamining
+                yangi nashrlari mavjud.</p>
+            <a href="https://t.me/slomdev" class="btn-glow">SAVOLLAR BAZASIGA KIRISH</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 2-son IDUM Olimpiadalar Markazi. <br> Kelajak intellektual yoshlar qo'lida.</p>
+    </footer>
+
+</body>
+
+</html>

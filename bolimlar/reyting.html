@@ -6,380 +6,881 @@
     <title>Nebula OS | Maktab Reytingi</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;600;800&family=Orbitron:wght@500;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --p: #00f2fe;
-            --s: #7000ff;
-            --r: #ff2a6d;
-            --glass: rgba(255, 255, 255, 0.08);
-            --border: rgba(0, 242, 254, 0.4);
+            --primary: #0066ff;
+            --secondary: #7000ff;
+            --accent: #ff2a6d;
+            --success: #00d46a;
+            --warning: #ffc107;
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-light: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.2);
+            --text: #333333;
+            --text-light: #666666;
+            --bg: #ffffff;
+            --bg-secondary: #f5f7ff;
+            --shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 102, 255, 0.2);
+            --radius-lg: 30px;
+            --radius-md: 20px;
+            --radius-sm: 12px;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            cursor: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         body {
-            background: #000;
-            color: #fff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow: hidden;
-            height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        /* MULTI-STAGE LOADING SCREEN */
-        #loader {
+        /* Background pattern */
+        .bg-pattern {
             position: fixed;
-            inset: 0;
-            background: #000;
-            z-index: 10000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(0, 102, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(112, 0, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 42, 109, 0.03) 0%, transparent 50%),
+                linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            padding: 40px 50px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 8px;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-light);
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--bg-secondary);
+            padding: 12px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .user-name {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Dashboard stats */
+        .dashboard-stats {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+        }
+
+        .stat-icon.students {
+            background: linear-gradient(135deg, var(--primary), #00a8ff);
+        }
+
+        .stat-icon.teachers {
+            background: linear-gradient(135deg, var(--secondary), #9d4edd);
+        }
+
+        .stat-icon.it {
+            background: linear-gradient(135deg, var(--accent), #ff6b9d);
+        }
+
+        .stat-icon.olympiad {
+            background: linear-gradient(135deg, var(--success), #00ff88);
+        }
+
+        .stat-content h3 {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .stat-change {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-change.positive {
+            color: var(--success);
+        }
+
+        .stat-change.negative {
+            color: var(--accent);
+        }
+
+        /* Desktop layout */
+        .desktop {
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .app-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px 30px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .load-hex {
-            width: 100px;
-            height: 100px;
-            border: 2px solid var(--p);
-            border-top-color: transparent;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            box-shadow: 0 0 30px var(--p);
-        }
-
-        .load-text {
-            font-family: 'Orbitron';
-            margin-top: 30px;
-            letter-spacing: 5px;
-            font-size: 14px;
-            color: var(--p);
-            text-transform: uppercase;
-        }
-
-        .load-bar-wrap {
-            width: 300px;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.1);
-            margin-top: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
             position: relative;
             overflow: hidden;
         }
 
-        .load-bar {
+        .app-card::before {
+            content: '';
             position: absolute;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--p);
-            animation: progress 2.5s forwards;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes progress {
-            to {
-                left: 0;
-            }
-        }
-
-        /* BACKGROUND EFFECTS */
-        #canvas {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background: radial-gradient(circle at center, #0a0a20 0%, #000 100%);
-        }
-
-        #cursor {
-            width: 8px;
-            height: 8px;
-            background: #fff;
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 10001;
-            transform: translate(-50%, -50%);
-            box-shadow: 0 0 20px var(--p);
-        }
-
-        /* HEADER & TITLE */
-        header {
-            position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
-            padding: 50px;
-            text-align: center;
-            z-index: 100;
-        }
-
-        .main-title {
-            font-family: 'Orbitron';
-            font-size: 45px;
-            letter-spacing: 20px;
-            text-shadow: 0 0 40px var(--p);
-        }
-
-        /* DESKTOP LAYOUT */
-        .desktop {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            padding: 180px 100px 100px;
-            gap: 40px;
-            max-width: 1600px;
-            margin: 0 auto;
-        }
-
-        .app-card {
-            background: var(--glass);
-            border: 2px solid var(--border);
-            border-radius: 50px;
-            padding: 60px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            backdrop-filter: blur(30px);
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
         }
 
         .app-card:hover {
-            transform: scale(1.05);
-            border-color: #fff;
-            box-shadow: 0 0 80px rgba(0, 242, 254, 0.3);
-            background: rgba(0, 242, 254, 0.1);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(0, 102, 255, 0.2);
         }
 
-        .app-card i {
-            font-size: 80px;
-            margin-bottom: 30px;
-            filter: drop-shadow(0 0 25px var(--p));
-        }
-
-        .app-card span {
-            font-family: 'Orbitron';
-            font-size: 18px;
-            letter-spacing: 5px;
-            color: var(--p);
-            font-weight: 900;
-        }
-
-        /* MODAL WINDOW */
-        .window {
-            position: fixed;
-            inset: 30px;
-            background: rgba(0, 0, 5, 0.98);
-            border: 2px solid var(--p);
-            border-radius: 60px;
-            z-index: 1000;
-            display: none;
-            grid-template-columns: 450px 1fr;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: 0.6s cubic-bezier(0.2, 1, 0.2, 1);
-        }
-
-        .window.active {
-            display: grid;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .exit-btn {
-            position: absolute;
-            top: 40px;
-            right: 40px;
-            width: 60px;
-            height: 60px;
-            background: rgba(255, 42, 109, 0.1);
-            border: 2px solid var(--r);
+        .app-icon {
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--r);
-            font-size: 24px;
+            font-size: 45px;
+            margin-bottom: 25px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 15px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .app-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .app-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .app-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 14px;
             cursor: pointer;
-            transition: 0.3s;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .app-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        /* Modal window */
+        .window {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .window.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .window-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            transform: translateY(30px);
+            transition: transform 0.5s ease;
+        }
+
+        .window.active .window-content {
+            transform: translateY(0);
+        }
+
+        .window-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            grid-column: 1 / -1;
+        }
+
+        .window-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .exit-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
         .exit-btn:hover {
-            background: var(--r);
-            color: #fff;
-            box-shadow: 0 0 50px var(--r);
-            transform: rotate(180deg);
+            background: var(--accent);
+            color: white;
+            transform: rotate(90deg);
         }
 
         .sidebar {
-            padding: 60px;
-            border-right: 1px solid var(--border);
-        }
-
-        .main-view {
-            padding: 60px;
+            padding: 30px;
+            background: var(--bg-secondary);
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
             overflow-y: auto;
         }
 
-        .data-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border);
-            border-radius: 35px;
-            padding: 40px;
-            margin-bottom: 30px;
+        .sidebar-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        .chart-wrap {
-            height: 450px;
-            background: #000;
-            padding: 40px;
-            border-radius: 50px;
-            border: 2px solid var(--border);
-            margin-bottom: 40px;
+        .sidebar-stat {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border-left: 5px solid var(--primary);
+        }
+
+        .sidebar-stat h4 {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .sidebar-stat p {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .main-view {
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 350px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .data-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .data-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-color: rgba(0, 102, 255, 0.2);
+        }
+
+        .data-card h3 {
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .data-card .value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .data-card .subvalue {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-light);
+            font-size: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            background: var(--bg-secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .window-content {
+                grid-template-columns: 1fr;
+                width: 95%;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            header,
+            .dashboard-stats,
+            .desktop {
+                padding: 30px 20px;
+            }
+
+            .main-title {
+                font-size: 28px;
+                letter-spacing: 5px;
+            }
+
+            .desktop {
+                grid-template-columns: 1fr;
+            }
+
+            .window-content {
+                width: 100%;
+                height: 100%;
+                max-height: 100vh;
+                border-radius: 0;
+            }
         }
     </style>
 </head>
 
 <body>
+    <div class="bg-pattern"></div>
 
-    <div id="loader">
-        <div class="load-hex"></div>
-        <div class="load-text" id="status-text">Tizim yuklanmoqda...</div>
-        <div class="load-bar-wrap">
-            <div class="load-bar"></div>
+    <header>
+
+    </header>
+
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <div class="stat-icon students">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+                <h3>O'quvchilar</h3>
+                <div class="stat-value">1,247</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 5.2% o'tgan oydan
+                </div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon teachers">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Ustozlar</h3>
+                <div class="stat-value">94</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 2.1% o'tgan oydan
+                </div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon it">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <div class="stat-content">
+                <h3>IT Loyihalar</h3>
+                <div class="stat-value">42</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 12.8% o'tgan oydan
+                </div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon olympiad">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Yutuqlar</h3>
+                <div class="stat-value">38</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 8.3% o'tgan oydan
+                </div>
+            </div>
         </div>
     </div>
 
-    <header>
-        <h1 class="main-title">MAKTAB REYTINGI</h1>
-    </header>
-    <canvas id="canvas"></canvas>
-    <div id="cursor"></div>
-
     <div class="desktop">
-        <div class="app-card" onclick="openW('students')"><i>📈</i><span>O'QUVCHILAR</span></div>
-        <div class="app-card" onclick="openW('teachers')"><i>👨‍🏫</i><span>USTOZLAR</span></div>
-        <div class="app-card" onclick="openW('it')"><i>💻</i><span>IT AKADEMIYA</span></div>
-        <div class="app-card" onclick="openW('olympiad')"><i>🏅</i><span>YUTUQLAR</span></div>
+        <div class="app-card">
+            <div class="app-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>O'QUVCHILAR REYTINGI</h3>
+            <p>O'quvchilarning akademik yutuqlari, faollik darajalari va umumiy reytingi bo'yicha tahlillar</p>
+            <button class="app-btn" onclick="openWindow('students')">Oynani ochish</button>
+        </div>
+
+        <div class="app-card">
+            <div class="app-icon">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <h3>USTOZLAR SIFATI</h3>
+            <p>O'qituvchilarning pedagogik mahorati, dars sifatlari va KPI ko'rsatkichlari monitoringi</p>
+            <button class="app-btn" onclick="openWindow('teachers')">Oynani ochish</button>
+        </div>
+
+        <div class="app-card">
+            <div class="app-icon">
+                <i class="fas fa-code"></i>
+            </div>
+            <h3>IT AKADEMIYA</h3>
+            <p>Dasturlash, robototexnika, sun'iy intellekt sohalaridagi loyihalar va yutuqlar</p>
+            <button class="app-btn" onclick="openWindow('it')">Oynani ochish</button>
+        </div>
+
+        <div class="app-card">
+            <div class="app-icon">
+                <i class="fas fa-medal"></i>
+            </div>
+            <h3>OLIMPIADA YUTUQLARI</h3>
+            <p>Respublika va xalqaro olimpiadalarda qo'lga kiritilgan muvaffaqiyatlar va g'alabalar</p>
+            <button class="app-btn" onclick="openWindow('olympiad')">Oynani ochish</button>
+        </div>
     </div>
 
+    <!-- Modal Window -->
     <div id="window" class="window">
-        <div class="exit-btn" onclick="closeW()">✕</div>
-        <aside class="sidebar" id="side-in"></aside>
-        <main class="main-view">
-            <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
-            <div id="grid-in" style="display:grid; grid-template-columns:1fr; gap:30px;"></div>
-        </main>
+        <div class="window-content">
+            <div class="window-header">
+                <h2 id="window-title" class="window-title">O'QUVCHILAR REYTINGI</h2>
+                <button class="exit-btn" onclick="closeWindow()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="sidebar">
+                <div class="sidebar-stats" id="sidebar-stats">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+
+            <div class="main-view">
+                <div class="chart-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+                <div class="data-grid" id="data-grid">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+        </div>
     </div>
+
+    <footer>
+        <p>© 2023 Nebula OS - Maktab Reyting Tizimi. Barcha huquqlar himoyalangan.</p>
+        <div class="footer-links">
+            <a href="#"><i class="fas fa-shield-alt"></i> Maxfiylik siyosati</a>
+            <a href="#"><i class="fas fa-question-circle"></i> Yordam</a>
+            <a href="#"><i class="fas fa-envelope"></i> Aloqa</a>
+            <a href="#"><i class="fas fa-download"></i> Hisobot yuklab olish</a>
+        </div>
+    </footer>
 
     <script>
-        // Data
-        const db = {
-            students: { title: "O'QUVCHILAR", stats: ["Reyting: 1-o'rin", "O'rtacha: 2,980 XP"], chart: [40, 80, 60, 110, 155], items: [{ n: "Jasur Anvarov", v: "2,980 XP" }, { n: "Madina Aliyeva", v: "2,850 XP" }] },
-            teachers: { title: "USTOZLAR", stats: ["Sifat: 99.4%", "Ustozlar: 94 nafar"], chart: [85, 95, 90, 98, 99], items: [{ n: "Dr. Mahmudov A.", v: "99.1 KPI" }, { n: "Nilufar Axmedova", v: "97.5 KPI" }] },
-            it: { title: "IT CORE", stats: ["Loyihalar: 42 ta", "Node: 12 ta"], chart: [20, 55, 90, 140, 190], items: [{ n: "Web Squad", v: "15 ta Loyiha" }, { n: "AI Unit", v: "4 ta Model" }] },
-            olympiad: { title: "YUTUQLAR", stats: ["Oltin: 14 ta", "Xalqaro: 3 ta"], chart: [15, 35, 45, 40, 70], items: [{ n: "Matematika", v: "4 ta Oltin" }, { n: "Fizika", v: "2 ta Oltin" }] }
+        // Database with enhanced data
+        const database = {
+            students: {
+                title: "O'QUVCHILAR REYTINGI",
+                stats: [
+                    { title: "Umumiy o'quvchilar", value: "1,247", change: "+5.2%" },
+                    { title: "O'rtacha reyting", value: "2,980 XP", change: "+12%" },
+                    { title: "Eng yuqori reyting", value: "4,850 XP", change: "+18%" },
+                    { title: "Faol o'quvchilar", value: "89%", change: "+3.1%" }
+                ],
+                chartData: [1850, 2100, 2450, 2780, 2980, 3200, 3500],
+                items: [
+                    { name: "Jasur Anvarov", value: "4,850 XP", subvalue: "11-sinf, Matematika ixtisosligi" },
+                    { name: "Madina Aliyeva", value: "4,720 XP", subvalue: "10-sinf, Fizika ixtisosligi" },
+                    { name: "Shohruh Mirzayev", value: "4,580 XP", subvalue: "11-sinf, Dasturlash ixtisosligi" },
+                    { name: "Dilnoza Karimova", value: "4,420 XP", subvalue: "9-sinf, Kimyo ixtisosligi" }
+                ]
+            },
+            teachers: {
+                title: "USTOZLAR SIFATI",
+                stats: [
+                    { title: "Umumiy ustozlar", value: "94", change: "+2.1%" },
+                    { title: "O'rtacha KPI", value: "99.4%", change: "+1.8%" },
+                    { title: "Eng yuqori KPI", value: "99.8%", change: "+0.4%" },
+                    { title: "Malaka oshirgan", value: "87%", change: "+5.2%" }
+                ],
+                chartData: [92, 94, 95, 97, 98, 98.5, 99.4],
+                items: [
+                    { name: "Dr. Mahmudov A.", value: "99.8% KPI", subvalue: "Matematika, 15 yillik tajriba" },
+                    { name: "Nilufar Axmedova", value: "99.5% KPI", subvalue: "Fizika, PhD darajasi" },
+                    { name: "Sarvar Ismoilov", value: "99.3% KPI", subvalue: "Dasturlash, 8 yillik tajriba" },
+                    { name: "Gulnora Yusupova", value: "99.1% KPI", subvalue: "Kimyo, Innovatsion metodlar" }
+                ]
+            },
+            it: {
+                title: "IT AKADEMIYA",
+                stats: [
+                    { title: "Aktiv loyihalar", value: "42", change: "+12.8%" },
+                    { title: "Bitiruvchilar", value: "127", change: "+23%" },
+                    { title: "Hackathon g'oliblari", value: "15", change: "+8%" },
+                    { title: "Xalqaro sertifikatlar", value: "89", change: "+17%" }
+                ],
+                chartData: [15, 22, 28, 35, 38, 40, 42],
+                items: [
+                    { name: "Web Development Team", value: "15 ta loyiha", subvalue: "React, Node.js, MongoDB" },
+                    { name: "AI Research Unit", value: "4 ta model", subvalue: "Sun'iy intellekt, Machine Learning" },
+                    { name: "Mobile App Squad", value: "8 ta ilova", subvalue: "Flutter, React Native, Kotlin" },
+                    { name: "Cybersecurity Team", value: "3 ta sertifikat", subvalue: "Ethical Hacking, Network Security" }
+                ]
+            },
+            olympiad: {
+                title: "OLIMPIADA YUTUQLARI",
+                stats: [
+                    { title: "Jami yutuqlar", value: "38", change: "+8.3%" },
+                    { title: "Oltin medallar", value: "14", change: "+16%" },
+                    { title: "Xalqaro musobaqalar", value: "3", change: "+50%" },
+                    { title: "O'quvchilar soni", value: "47", change: "+12%" }
+                ],
+                chartData: [12, 18, 22, 28, 32, 35, 38],
+                items: [
+                    { name: "Matematika olimpiadasi", value: "4 ta oltin", subvalue: "Respublika bosqichi, 3 ta kumush" },
+                    { name: "Fizika olimpiadasi", value: "2 ta oltin", subvalue: "Xalqaro bosqich, 1 ta bronza" },
+                    { name: "Dasturlash olimpiadasi", value: "3 ta oltin", subvalue: "ACM format, 2 ta kumush" },
+                    { name: "Robototexnika", value: "2 ta oltin", subvalue: "FIRST Robotics, 1 ta g'oliblik" }
+                ]
+            }
         };
 
         let currentChart = null;
 
-        function openW(type) {
-            const data = db[type];
-            document.getElementById('side-in').innerHTML = `<h1 style="font-family:'Orbitron'; color:var(--p); margin-bottom:50px; font-size:32px;">${data.title}</h1>` +
-                data.stats.map(s => `<div class="data-card" style="border-left:8px solid var(--p)">${s}</div>`).join('');
-            document.getElementById('grid-in').innerHTML = data.items.map(i => `<div class="data-card"><h2>${i.n}</h2><div style="font-family:'Orbitron'; font-size:35px; color:var(--p); margin-top:20px;">${i.v}</div></div>`).join('');
+        // Open window function
+        function openWindow(type) {
+            const data = database[type];
 
-            if (currentChart) currentChart.destroy();
-            currentChart = new Chart(document.getElementById('mainChart').getContext('2d'), {
-                type: 'line', data: { labels: ['YAN', 'FEB', 'MAR', 'APR', 'MAY'], datasets: [{ data: data.chart, borderColor: '#00f2fe', fill: true, backgroundColor: 'rgba(0,242,254,0.1)', tension: 0.4, borderWidth: 6 }] },
-                options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: '#fff' } }, x: { ticks: { color: '#fff' } } } }
-            });
+            // Set window title
+            document.getElementById('window-title').textContent = data.title;
 
-            const win = document.getElementById('window');
-            win.style.display = 'grid';
-            setTimeout(() => win.classList.add('active'), 50);
-        }
+            // Populate sidebar stats
+            const sidebarStats = document.getElementById('sidebar-stats');
+            sidebarStats.innerHTML = data.stats.map(stat => `
+                <div class="sidebar-stat">
+                    <h4>${stat.title}</h4>
+                    <p>${stat.value}</p>
+                    <span style="color: ${stat.change.startsWith('+') ? '#00d46a' : '#ff2a6d'}; font-size: 13px; font-weight: 600;">
+                        ${stat.change}
+                    </span>
+                </div>
+            `).join('');
 
-        function closeW() {
-            const win = document.getElementById('window');
-            win.classList.remove('active');
-            setTimeout(() => win.style.display = 'none', 600);
-        }
+            // Populate data grid
+            const dataGrid = document.getElementById('data-grid');
+            dataGrid.innerHTML = data.items.map(item => `
+                <div class="data-card">
+                    <h3>${item.name}</h3>
+                    <div class="value">${item.value}</div>
+                    <div class="subvalue">${item.subvalue}</div>
+                </div>
+            `).join('');
 
-        // NEURAL BACKGROUND (Fluid)
-        const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
-        let pts = [];
-        let mouse = { x: -1000, y: -1000 };
+            // Create or update chart
+            if (currentChart) {
+                currentChart.destroy();
+            }
 
-        window.onmousemove = (e) => {
-            mouse.x = e.clientX; mouse.y = e.clientY;
-            document.getElementById('cursor').style.left = mouse.x + 'px';
-            document.getElementById('cursor').style.top = mouse.y + 'px';
-        };
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(0, 102, 255, 0.3)');
+            gradient.addColorStop(1, 'rgba(0, 102, 255, 0.05)');
 
-        function init() {
-            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-            pts = Array.from({ length: 110 }, () => ({
-                x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.5) * 1.2
-            }));
-        }
-
-        function anim() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            pts.forEach(p => {
-                p.x += p.vx; p.y += p.vy;
-                let dx = mouse.x - p.x; let dy = mouse.y - p.y;
-                let dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 180) {
-                    let angle = Math.atan2(dy, dx);
-                    p.x -= Math.cos(angle) * 3; p.y -= Math.sin(angle) * 3;
-                }
-                if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
-                if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
-                ctx.fillStyle = 'rgba(0, 242, 254, 0.5)';
-                ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
-                pts.forEach(p2 => {
-                    let d = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (d < 160) {
-                        ctx.strokeStyle = `rgba(0, 242, 254, ${0.1 * (1 - d / 160)})`;
-                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+            currentChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul'],
+                    datasets: [{
+                        label: 'Oʻsish dinamikasi',
+                        data: data.chartData,
+                        borderColor: '#0066ff',
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#0066ff',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            borderColor: '#0066ff',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            padding: 12
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                color: '#666666',
+                                font: {
+                                    size: 12,
+                                    weight: '600'
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                color: '#666666',
+                                font: {
+                                    size: 12,
+                                    weight: '600'
+                                }
+                            }
+                        }
                     }
-                });
+                }
             });
-            requestAnimationFrame(anim);
+
+            // Show window
+            document.getElementById('window').classList.add('active');
+            document.body.style.overflow = 'hidden';
         }
 
-        init(); anim();
-        window.onresize = init;
+        // Close window function
+        function closeWindow() {
+            document.getElementById('window').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
 
-        // LOADING LOGIC
-        window.onload = () => {
-            const status = document.getElementById('status-text');
-            const messages = ["Ma'lumotlar bazasi yuklanmoqda...", "Neyron tarmoqlar ulanmoqda...", "Tizim tayyor!"];
-            let i = 0;
-            const interval = setInterval(() => {
-                status.innerText = messages[i];
-                i++;
-                if (i >= messages.length) clearInterval(interval);
-            }, 800);
+        // Close window on ESC key
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeWindow();
+            }
+        });
 
-            setTimeout(() => {
-                document.getElementById('loader').style.opacity = '0';
-                setTimeout(() => document.getElementById('loader').remove(), 1000);
-            }, 3000);
-        };
+        // Close window when clicking outside content
+        document.getElementById('window').addEventListener('click', function (event) {
+            if (event.target === this) {
+                closeWindow();
+            }
+        });
+
+        // Initialize with sample data on page load
+        window.addEventListener('DOMContentLoaded', function () {
+            // Set current date in header
+            const date = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.querySelector('.subtitle').textContent += ` | ${date.toLocaleDateString('uz-UZ', options)}`;
+        });
     </script>
 </body>
 

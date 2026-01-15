@@ -4,282 +4,503 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sinfxonalar Hub | Next-Gen Design</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&display=swap"
+    <title>Sinfxonalar Hub | Maktab Sinf Sistemasi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;600;700;800&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --p: #00f2fe;
-            --s: #ff00ff;
-            --bg: #010103;
-            --card-glass: rgba(255, 255, 255, 0.03);
+            --primary: #0066ff;
+            --secondary: #8a2be2;
+            --accent: #ff2a6d;
+            --success: #00cc88;
+            --warning: #ffaa00;
+            --bg: #ffffff;
+            --bg-secondary: #f8faff;
+            --text: #222222;
+            --text-light: #666666;
+            --card-bg: #ffffff;
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 10px 30px rgba(0, 102, 255, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 102, 255, 0.15);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            cursor: none;
+            font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
         }
 
         body {
             background: var(--bg);
-            color: #fff;
-            overflow: hidden;
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        canvas {
+        /* Background pattern */
+        .background-pattern {
             position: fixed;
-            inset: 0;
-            z-index: -1;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(0, 102, 255, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 42, 109, 0.02) 0%, transparent 40%),
+                linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            z-index: -2;
         }
 
-        /* LOADER */
-        #loader {
-            position: fixed;
-            inset: 0;
-            background: #000;
-            z-index: 20000;
+        /* Header section */
+        header {
+            padding: 50px 40px 30px;
+            text-align: center;
+            background: white;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .main-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-light);
+            font-weight: 500;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            transition: 1s cubic-bezier(0.8, 0, 0.2, 1);
+            padding: 15px 25px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            min-width: 140px;
         }
 
-        .loader-box {
-            width: 40px;
-            height: 40px;
-            border: 2px solid var(--p);
-            animation: rotate 2s infinite;
-        }
-
-        @keyframes rotate {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* CURSOR */
-        #cursor-dot {
-            width: 5px;
-            height: 5px;
-            background: #fff;
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 10001;
-            box-shadow: 0 0 10px var(--p);
-        }
-
-        #cursor-ring {
-            width: 40px;
-            height: 40px;
-            border: 1.5px solid var(--p);
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 10000;
-            transition: transform 0.1s ease-out;
-        }
-
-        header {
-            text-align: center;
-            padding: 80px 20px 40px;
-        }
-
-        header h1 {
-            font-size: 3rem;
+        .stat-value {
+            font-size: 28px;
             font-weight: 800;
-            letter-spacing: -2px;
-            text-transform: uppercase;
-            background: linear-gradient(to right, #fff, var(--p));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        /* CONTAINER */
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Filter controls */
+        .filter-controls {
+            max-width: 1400px;
+            margin: 30px auto 20px;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            background: white;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 18px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Main container */
         .container {
             max-width: 1400px;
-            margin: auto;
-            padding: 20px;
+            margin: 0 auto 60px;
+            padding: 0 40px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
             gap: 30px;
-            max-height: 70vh;
-            overflow-y: auto;
-            padding-bottom: 50px;
-            opacity: 0;
-            transition: 1s;
         }
 
-        .container.active {
-            opacity: 1;
-        }
-
-        .container::-webkit-scrollbar {
-            width: 0px;
-        }
-
-        /* --- YANGI KARD DIZAYNI --- */
+        /* Card design */
         .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
-            background: var(--card-glass);
-            border: 1px solid rgba(0, 242, 254, 0.1);
-            padding: 40px 30px;
-            border-radius: 20px;
-            backdrop-filter: blur(20px);
-            transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Kard ustidagi nurli chiziq (Top border glow) */
         .card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--p), transparent);
-            transform: translateX(-100%);
-            transition: 0.6s;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
         }
 
         .card:hover {
-            transform: translateY(-10px) scale(1.02);
-            border-color: rgba(0, 242, 254, 0.5);
-            background: rgba(0, 242, 254, 0.05);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 242, 254, 0.1);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(0, 102, 255, 0.2);
         }
 
-        .card:hover::before {
-            transform: translateX(100%);
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
         }
 
-        /* Sinf nomi stili */
-        .card h2 {
-            font-size: 28px;
+        .card-title {
+            font-size: 24px;
             font-weight: 800;
-            color: #fff;
-            margin-bottom: 20px;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+
+        .status-badge {
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.active {
+            background: rgba(0, 204, 136, 0.15);
+            color: var(--success);
+        }
+
+        .status-badge.occupied {
+            background: rgba(255, 42, 109, 0.15);
+            color: var(--accent);
+        }
+
+        .status-badge.inactive {
+            background: rgba(102, 102, 102, 0.15);
+            color: var(--text-light);
+        }
+
+        .card-content {
+            flex-grow: 1;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .info-value.teacher {
+            color: var(--primary);
+        }
+
+        .info-value.room {
+            color: var(--secondary);
+        }
+
+        /* Card footer with actions */
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .student-count {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-        }
-
-        .card h2::after {
-            content: '';
-            width: 40px;
-            height: 2px;
-            background: var(--p);
-            box-shadow: 0 0 10px var(--p);
-        }
-
-        /* Ma'lumotlar ro'yxati */
-        .info-list {
-            list-style: none;
-        }
-
-        .info-list li {
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.5);
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            padding-bottom: 5px;
-            transition: 0.3s;
-        }
-
-        .card:hover .info-list li {
-            color: rgba(255, 255, 255, 0.9);
-            border-bottom-color: rgba(0, 242, 254, 0.3);
-        }
-
-        .info-list li span {
-            color: var(--p);
+            gap: 8px;
             font-weight: 600;
+            color: var(--text);
         }
 
-        /* Burchakdagi dekorativ element */
-        .corner-decor {
-            position: absolute;
-            bottom: -10px;
-            right: -10px;
-            width: 40px;
-            height: 40px;
-            border: 2px solid var(--s);
-            border-radius: 50%;
-            opacity: 0.1;
-            transition: 0.5s;
+        .student-count i {
+            color: var(--primary);
         }
 
-        .card:hover .corner-decor {
-            opacity: 0.8;
-            transform: scale(1.5);
+        .action-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
+        .action-btn:hover {
+            background: #0052cc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.2);
+        }
+
+        /* Floor tabs */
+        .floor-tabs {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 40px;
+        }
+
+        .floor-tab-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .floor-tab {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .floor-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .floor-tab:hover {
+            border-color: var(--primary);
+        }
+
+        /* Footer */
         footer {
             text-align: center;
-            padding: 60px;
-            opacity: 0.2;
-            font-size: 10px;
-            letter-spacing: 5px;
+            padding: 40px;
+            color: var(--text-light);
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
         }
 
-        /* --- RESPONSIV MOSLASHUVCHANLIK --- */
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
 
-        /* Planshetlar uchun (992px dan kichik) */
-        @media (max-width: 992px) {
-            header h1 {
-                font-size: 2.2rem;
-            }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
 
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-size: 60px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
             .container {
-                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-                gap: 15px;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             }
         }
 
-        /* Telefonlar uchun (600px dan kichik) */
-        @media (max-width: 600px) {
-            * {
-                cursor: auto !important;
+        @media (max-width: 768px) {
+
+            header,
+            .filter-controls,
+            .container,
+            .floor-tabs {
+                padding: 30px 20px;
             }
 
-            /* Telefonda maxsus kursorni o'chirish */
-            #cursor-dot,
-            #cursor-ring {
-                display: none;
-            }
-
-            header {
-                padding: 50px 15px 20px;
-            }
-
-            header h1 {
-                font-size: 1.8rem;
-                letter-spacing: 0;
+            .main-title {
+                font-size: 32px;
             }
 
             .container {
                 grid-template-columns: 1fr;
-                /* Bitta ustun ko'rinishiga o'tadi */
-                max-height: 85vh;
-                padding: 10px;
+            }
+
+            .stats-bar {
+                gap: 15px;
+            }
+
+            .stat-item {
+                min-width: 120px;
+                padding: 12px 20px;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 28px;
             }
 
             .card {
-                padding: 25px 20px;
+                padding: 25px;
             }
 
-            .card h2 {
+            .card-title {
                 font-size: 22px;
             }
         }
@@ -287,122 +508,267 @@
 </head>
 
 <body>
-
-    <div id="loader">
-        <div class="loader-box"></div>
-        <div class="loader-text" style="color: var(--p); margin-top: 20px; letter-spacing: 3px;">YUKLANMOQDA...</div>
-    </div>
-
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
-    <canvas id="neural-canvas"></canvas>
+    <div class="background-pattern"></div>
 
     <header>
-        <h1>Sinfxonalar</h1>
+        <div class="header-content">
+            <h1 class="main-title">Maktab Sinf Sistemasi</h1>
+            <p class="subtitle">Barcha sinfxonalar haqida to'liq ma'lumot. Holatlar, o'qituvchilar, xonalar va boshqa
+                tafsilotlar.</p>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">Sinfxonalar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Faol sinflar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">14</div>
+                    <div class="stat-label">O'qituvchilar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Qavatlar</div>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <div class="container" id="main-grid"></div>
+    <div class="filter-controls">
+        <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Sinf, o'qituvchi yoki xona raqami bo'yicha qidirish..."
+                id="searchInput">
+        </div>
 
-    <footer>TERMINAL INTERFACE © 2026</footer>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Barchasi</button>
+            <button class="filter-btn" data-filter="active">Faol</button>
+            <button class="filter-btn" data-filter="occupied">Band</button>
+            <button class="filter-btn" data-filter="5">5-sinf</button>
+            <button class="filter-btn" data-filter="6">6-sinf</button>
+        </div>
+    </div>
+
+    <div class="floor-tabs">
+        <div class="floor-tab-container">
+            <button class="floor-tab active" data-floor="all">Barcha qavatlar</button>
+            <button class="floor-tab" data-floor="1">1-qavat</button>
+            <button class="floor-tab" data-floor="2">2-qavat</button>
+            <button class="floor-tab" data-floor="3">3-qavat</button>
+            <button class="floor-tab" data-floor="4">4-qavat</button>
+        </div>
+    </div>
+
+    <div class="container" id="main-grid">
+        <!-- Cards will be generated by JavaScript -->
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>Sinfxonalar Hub</strong> - Maktab ma'muriyati uchun to'liq axborot tizimi</p>
+
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-info-circle"></i> Qo'llanma</a>
+                <a href="#"><i class="fas fa-download"></i> Hisobotlar</a>
+                <a href="#"><i class="fas fa-cog"></i> Sozlamalar</a>
+                <a href="#"><i class="fas fa-headset"></i> Yordam</a>
+            </div>
+
+            <div class="copyright">
+                © 2023 Maktab Ma'muriyati. Barcha huquqlar himoyalangan.
+            </div>
+        </div>
+    </footer>
 
     <script>
+        // Data for all classes
         const sinflar = [
-            { nomi: "5-A Sinfi", r: "M.Aliyeva", h: "Aktiv", x: "101" },
-            { nomi: "5-B Sinfi", r: "S.Karimov", h: "Aktiv", x: "102" },
-            { nomi: "6-A Sinfi", r: "G.Azimova", h: "Band", x: "103" },
-            { nomi: "6-B Sinfi", r: "B.Eshonov", h: "Aktiv", x: "105" },
-            { nomi: "7-A Sinfi", r: "J.Usmonov", h: "Aktiv", x: "201" },
-            { nomi: "7-B Sinfi", r: "A.Valiyev", h: "Aktiv", x: "202" },
-            { nomi: "8-A Sinfi", r: "R.Zokirov", h: "Aktiv", x: "204" },
-            { nomi: "8-B Sinfi", r: "N.Nuriyeva", h: "Band", x: "205" },
-            { nomi: "8-D Sinfi", r: "P.Tursunov", h: "Aktiv", x: "206" },
-            { nomi: "9-A Sinfi", r: "K.Soliqov", h: "Aktiv", x: "301" },
-            { nomi: "9-B Sinfi", r: "M.Mo'minov", h: "Aktiv", x: "302" },
-            { nomi: "10-A Sinfi", r: "O.G'ulomov", h: "Aktiv", x: "304" },
-            { nomi: "10-B Sinfi", r: "D.Qodirov", h: "Band", x: "305" },
-            { nomi: "11-A Sinfi", r: "H.Hoshimov", h: "Aktiv", x: "401" },
-            { nomi: "11-B Sinfi", r: "L.Isayeva", h: "Aktiv", x: "402" }
+            { nomi: "5-A Sinfi", r: "M.Aliyeva", h: "active", x: "101", oquvchilar: 28, qavat: 1 },
+            { nomi: "5-B Sinfi", r: "S.Karimov", h: "active", x: "102", oquvchilar: 30, qavat: 1 },
+            { nomi: "6-A Sinfi", r: "G.Azimova", h: "occupied", x: "103", oquvchilar: 26, qavat: 1 },
+            { nomi: "6-B Sinfi", r: "B.Eshonov", h: "active", x: "105", oquvchilar: 29, qavat: 1 },
+            { nomi: "7-A Sinfi", r: "J.Usmonov", h: "active", x: "201", oquvchilar: 27, qavat: 2 },
+            { nomi: "7-B Sinfi", r: "A.Valiyev", h: "active", x: "202", oquvchilar: 25, qavat: 2 },
+            { nomi: "8-A Sinfi", r: "R.Zokirov", h: "active", x: "204", oquvchilar: 24, qavat: 2 },
+            { nomi: "8-B Sinfi", r: "N.Nuriyeva", h: "occupied", x: "205", oquvchilar: 26, qavat: 2 },
+            { nomi: "8-D Sinfi", r: "P.Tursunov", h: "active", x: "206", oquvchilar: 22, qavat: 2 },
+            { nomi: "9-A Sinfi", r: "K.Soliqov", h: "active", x: "301", oquvchilar: 23, qavat: 3 },
+            { nomi: "9-B Sinfi", r: "M.Mo'minov", h: "active", x: "302", oquvchilar: 24, qavat: 3 },
+            { nomi: "10-A Sinfi", r: "O.G'ulomov", h: "active", x: "304", oquvchilar: 21, qavat: 3 },
+            { nomi: "10-B Sinfi", r: "D.Qodirov", h: "occupied", x: "305", oquvchilar: 20, qavat: 3 },
+            { nomi: "11-A Sinfi", r: "H.Hoshimov", h: "active", x: "401", oquvchilar: 19, qavat: 4 },
+            { nomi: "11-B Sinfi", r: "L.Isayeva", h: "active", x: "402", oquvchilar: 18, qavat: 4 }
         ];
 
-        const grid = document.getElementById('main-grid');
-        sinflar.forEach(s => {
-            grid.innerHTML += `
-                <div class="card">
-                    <div class="corner-decor"></div>
-                    <h2>${s.nomi}</h2>
-                    <ul class="info-list">
-                        <li>Rahbar: <span>${s.r}</span></li>
-                        <li>Holat: <span>${s.h}</span></li>
-                        <li>Xona: <span>${s.x}</span></li>
-                    </ul>
+        // Get DOM elements
+        const mainGrid = document.getElementById('main-grid');
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const floorTabs = document.querySelectorAll('.floor-tab');
+
+        // Current filter state
+        let currentFilter = 'all';
+        let currentFloor = 'all';
+        let searchQuery = '';
+
+        // Generate card HTML
+        function generateCard(sinf) {
+            const statusText = sinf.h === 'active' ? 'Faol' : sinf.h === 'occupied' ? 'Band' : 'Noma\'lum';
+            const statusClass = sinf.h === 'active' ? 'active' : sinf.h === 'occupied' ? 'occupied' : 'inactive';
+
+            return `
+                <div class="card" data-sinf="${sinf.nomi.toLowerCase()}" data-teacher="${sinf.r.toLowerCase()}" data-room="${sinf.x}" data-floor="${sinf.qavat}" data-status="${sinf.h}">
+                    <div class="card-header">
+                        <h2 class="card-title">${sinf.nomi}</h2>
+                        <div class="status-badge ${statusClass}">${statusText}</div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Rahbar o'qituvchi:</span>
+                                <span class="info-value teacher">${sinf.r}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Xona raqami:</span>
+                                <span class="info-value room">${sinf.x}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Qavat:</span>
+                                <span class="info-value">${sinf.qavat}-qavat</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <div class="student-count">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>${sinf.oquvchilar} ta o'quvchi</span>
+                        </div>
+                        <button class="action-btn">
+                            <i class="fas fa-eye"></i>
+                            Ko'rish
+                        </button>
+                    </div>
                 </div>
             `;
-        });
-
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').style.display = "none";
-                document.getElementById('main-grid').classList.add('active');
-            }, 1500);
-        });
-
-        // BACKGROUND DYNAMICS
-        const canvas = document.getElementById('neural-canvas');
-        const ctx = canvas.getContext('2d');
-        let w, h, points = [], mx = 0, my = 0;
-
-        function resize() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
         }
 
-        window.addEventListener('mousemove', e => {
-            mx = e.clientX; my = e.clientY;
-            document.getElementById('cursor-dot').style.left = mx + 'px';
-            document.getElementById('cursor-dot').style.top = my + 'px';
-            document.getElementById('cursor-ring').style.left = (mx - 20) + 'px';
-            document.getElementById('cursor-ring').style.top = (my - 20) + 'px';
-        });
+        // Render all cards
+        function renderCards() {
+            mainGrid.innerHTML = '';
 
-        function init() {
-            resize();
-            points = [];
-            for (let i = 0; i < 80; i++) {
-                points.push({
-                    x: Math.random() * w, y: Math.random() * h,
-                    vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4
+            const filteredSinf = sinflar.filter(sinf => {
+                // Search filter
+                const matchesSearch = searchQuery === '' ||
+                    sinf.nomi.toLowerCase().includes(searchQuery) ||
+                    sinf.r.toLowerCase().includes(searchQuery) ||
+                    sinf.x.includes(searchQuery);
+
+                // Status filter
+                const matchesFilter = currentFilter === 'all' ||
+                    (currentFilter === 'active' && sinf.h === 'active') ||
+                    (currentFilter === 'occupied' && sinf.h === 'occupied') ||
+                    (currentFilter === '5' && sinf.nomi.startsWith('5')) ||
+                    (currentFilter === '6' && sinf.nomi.startsWith('6'));
+
+                // Floor filter
+                const matchesFloor = currentFloor === 'all' ||
+                    parseInt(currentFloor) === sinf.qavat;
+
+                return matchesSearch && matchesFilter && matchesFloor;
+            });
+
+            if (filteredSinf.length === 0) {
+                mainGrid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Hech narsa topilmadi</h3>
+                        <p>Qidiruv so'rovingizga mos keladigan sinfxona topilmadi. Boshqa so'zlar bilan qayta urinib ko'ring.</p>
+                    </div>
+                `;
+            } else {
+                filteredSinf.forEach(sinf => {
+                    mainGrid.innerHTML += generateCard(sinf);
                 });
             }
+
+            // Update stats
+            updateStats(filteredSinf);
         }
 
-        function draw() {
-            ctx.clearRect(0, 0, w, h);
-            points.forEach((p, i) => {
-                p.x += p.vx; p.y += p.vy;
-                if (p.x < 0 || p.x > w) p.vx *= -1;
-                if (p.y < 0 || p.y > h) p.vy *= -1;
-                ctx.fillStyle = 'rgba(0, 242, 254, 0.5)';
-                ctx.beginPath(); ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2); ctx.fill();
-                for (let j = i + 1; j < points.length; j++) {
-                    let p2 = points[j];
-                    let d = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (d < 180) {
-                        ctx.strokeStyle = `rgba(0, 242, 254, ${1 - d / 180})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-                    }
-                }
-                let distM = Math.hypot(mx - p.x, my - p.y);
-                if (distM < 250) {
-                    ctx.strokeStyle = `rgba(255, 0, 255, ${1 - distM / 250})`;
-                    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mx, my); ctx.stroke();
+        // Update statistics
+        function updateStats(filteredSinf) {
+            const activeClasses = filteredSinf.filter(s => s.h === 'active').length;
+            const occupiedClasses = filteredSinf.filter(s => s.h === 'occupied').length;
+
+            // Update the stats in header if needed
+            document.querySelectorAll('.stat-item')[1].querySelector('.stat-value').textContent = activeClasses;
+        }
+
+        // Initialize
+        function init() {
+            renderCards();
+
+            // Search input event
+            searchInput.addEventListener('input', function () {
+                searchQuery = this.value.toLowerCase().trim();
+                renderCards();
+            });
+
+            // Filter buttons events
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.getAttribute('data-filter');
+                    renderCards();
+                });
+            });
+
+            // Floor tabs events
+            floorTabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    floorTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFloor = this.getAttribute('data-floor');
+                    renderCards();
+                });
+            });
+
+            // Card click events
+            document.addEventListener('click', function (e) {
+                if (e.target.closest('.action-btn')) {
+                    const card = e.target.closest('.card');
+                    const sinfNomi = card.querySelector('.card-title').textContent;
+                    alert(`"${sinfNomi}" sinfi haqida batafsil ma'lumot oynasi ochiladi. (Bu yerda modal oyna yoki boshqa sahifaga o'tish amalga oshiriladi)`);
                 }
             });
-            requestAnimationFrame(draw);
+
+            // Add some interaction to cards
+            document.addEventListener('mouseover', function (e) {
+                const card = e.target.closest('.card');
+                if (card) {
+                    card.style.zIndex = '10';
+                }
+            });
+
+            document.addEventListener('mouseout', function (e) {
+                const card = e.target.closest('.card');
+                if (card) {
+                    card.style.zIndex = '';
+                }
+            });
         }
 
-        init(); draw();
-        window.addEventListener('resize', init);
+        // Start the application
+        window.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
 

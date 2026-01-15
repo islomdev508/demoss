@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Sertifikatlari - Doimiy Arxiv</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #283593;
+            --accent-color: #00b0ff;
+            --light-color: #e8eaf6;
+            --dark-color: #0d1841;
+            --danger-color: #ff5252;
+            --success-color: #00e676;
+            --warning-color: #ffd600;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7ff 0%, #e8edff 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles - Improved */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: 0 5px 20px rgba(26, 35, 126, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 176, 255, 0.3);
+        }
+
+        .logo-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-buttons button {
+            background: linear-gradient(to right, var(--accent-color), #0091ea);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 176, 255, 0.3);
+        }
+
+        .auth-buttons button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 176, 255, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: 80vh;
+            padding: 3rem 0;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .page-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-color), var(--primary-color));
+            border-radius: 2px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Certificate Gallery - Enhanced */
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 2rem;
+        }
+
+        .certificate-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .certificate-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .certificate-img-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .certificate-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .certificate-card:hover .certificate-img {
+            transform: scale(1.05);
+        }
+
+        .certificate-info {
+            padding: 20px;
+        }
+
+        .certificate-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .certificate-owner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .certificate-owner i {
+            color: var(--accent-color);
+        }
+
+        .certificate-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .certificate-date i {
+            color: var(--warning-color);
+        }
+
+        .certificate-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-view {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-download {
+            background: linear-gradient(to right, var(--success-color), #00c853);
+            color: white;
+        }
+
+        .btn-delete {
+            background: linear-gradient(to right, var(--danger-color), #ff1744);
+            color: white;
+        }
+
+        .btn-add {
+            background: linear-gradient(to right, var(--accent-color), #2979ff);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0 30px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 176, 255, 0.3);
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 176, 255, 0.4);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 180px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.05rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 176, 255, 0.1);
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* Login Page */
+        .login-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .login-creds {
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .login-creds strong {
+            color: var(--primary-color);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalAppear 0.4s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-creator {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        .footer-creator strong {
+            color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .certificate-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .stats-container {
+                gap: 20px;
+            }
+
+            .stat-card {
+                min-width: 150px;
+                padding: 20px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .certificate-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-panel,
+            .login-container {
+                padding: 1.5rem;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Maktab Sertifikatlari</h1>
+                    <p>Doimiy arxiv va boshqaruv</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active" id="nav-home"><i class="fas fa-home"></i> Bosh sahifa</a></li>
+                    <li><a href="#certificates" id="nav-certificates"><i class="fas fa-certificate"></i>
+                            Sertifikatlar</a></li>
+                    <li><a href="#admin" id="nav-admin"><i class="fas fa-user-shield"></i> Admin panel</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button id="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Chiqish</button>
+                <button id="login-btn"><i class="fas fa-sign-in-alt"></i> Kirish</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content container">
+        <!-- Home Page -->
+        <section id="home-page" class="page">
+            <h2 class="page-title">Maktab Sertifikatlari Doimiy Arxivi</h2>
+            <p class="page-subtitle">Maktabimiz o'quvchilari va o'qituvchilari qo'lga kiritgan barcha yutuqlar,
+                mukofotlar va sertifikatlar to'plami. Har bir yutuq bu yerda abadiy saqlanadi.</p>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3 id="total-certificates">12</h3>
+                    <p>Jami sertifikatlar</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>4</h3>
+                    <p>O'quvchilar sertifikatlari</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>8</h3>
+                    <p>O'qituvchilar sertifikatlari</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>2023</h3>
+                    <p>Yil davomida</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.5rem;">So'ngi sertifikatlar</h3>
+            <div id="home-certificates" class="certificate-grid">
+                <!-- Certificate cards will be loaded here by JavaScript -->
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#certificates" id="view-all-certificates" style="text-decoration: none;">
+                    <button class="btn btn-view" style="padding: 12px 30px;">
+                        <i class="fas fa-list"></i> Barcha sertifikatlarni ko'rish
+                    </button>
+                </a>
+            </div>
+        </section>
+
+        <!-- Certificates Page -->
+        <section id="certificates-page" class="page" style="display:none;">
+            <h2 class="page-title">Barcha Sertifikatlar</h2>
+            <p class="page-subtitle">Maktabimiz tarixidagi barcha olingan sertifikatlar ro'yxati. Har bir sertifikat
+                abadiy saqlanadi va doimiy arxivga kiritilgan.</p>
+
+            <div
+                style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <h3 style="color: var(--primary-color);">Barchasi: <span id="cert-count">12</span> ta sertifikat
+                    </h3>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <select id="filter-type"
+                        style="padding: 10px 15px; border-radius: 30px; border: 2px solid #e0e0e0; background: white; color: #555; font-weight: 500;">
+                        <option value="all">Barcha turlar</option>
+                        <option value="student">O'quvchilar</option>
+                        <option value="teacher">O'qituvchilar</option>
+                        <option value="school">Maktab</option>
+                    </select>
+                    <select id="sort-by"
+                        style="padding: 10px 15px; border-radius: 30px; border: 2px solid #e0e0e0; background: white; color: #555; font-weight: 500;">
+                        <option value="newest">Yangi - Eski</option>
+                        <option value="oldest">Eski - Yangi</option>
+                        <option value="name">Nom bo'yicha</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="all-certificates" class="certificate-grid">
+                <!-- Certificate cards will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Admin Login Page -->
+        <section id="login-page" class="page" style="display:none;">
+            <div class="login-container">
+                <h2><i class="fas fa-lock"></i> Admin Kirish</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Foydalanuvchi nomi:</label>
+                        <input type="text" id="username" required placeholder="Login nomini kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Parol:</label>
+                        <input type="password" id="password" required placeholder="Parolni kiriting">
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn"
+                            style="width: 100%; background: linear-gradient(to right, var(--primary-color), var(--secondary-color)); color: white; padding: 14px; font-size: 1.05rem;">
+                            <i class="fas fa-sign-in-alt"></i> Tizimga kirish
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Panel Page -->
+        <section id="admin-page" class="page" style="display:none;">
+            <h2 class="page-title">Sertifikatlar Boshqaruvi</h2>
+            <p class="page-subtitle">Bu yerda yangi sertifikatlar qo'shishingiz, mavjudlarini tahrirlashingiz yoki
+                o'chirishingiz mumkin. Barcha o'zgarishlar doimiy saqlanadi.</p>
+
+            <div class="admin-panel">
+                <button class="btn btn-add" id="add-certificate-btn">
+                    <i class="fas fa-plus-circle"></i> Yangi sertifikat qo'shish
+                </button>
+
+                <h3
+                    style="margin: 30px 0 20px; color: var(--primary-color); font-size: 1.5rem; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
+                    Mavjud sertifikatlar</h3>
+                <div id="admin-certificates" class="certificate-grid">
+                    <!-- Admin certificate cards will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Certificate Form -->
+        <section id="add-certificate-page" class="page" style="display:none;">
+            <div class="admin-panel">
+                <h2 class="page-title">Yangi Sertifikat Qo'shish</h2>
+                <p class="page-subtitle" style="text-align: left; margin-bottom: 2rem;">Yangi sertifikat ma'lumotlarini
+                    to'ldiring. Sertifikat abadiy arxivga kiritiladi.</p>
+
+                <form id="add-certificate-form">
+                    <div class="form-group">
+                        <label for="certificate-title">Sertifikat nomi:</label>
+                        <input type="text" id="certificate-title" required
+                            placeholder="Masalan: Respublika matematika olimpiadasi">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificate-owner">Sertifikat egasi (F.I.Sh.):</label>
+                        <input type="text" id="certificate-owner" required placeholder="Masalan: Alijon Valijonov">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificate-type">Sertifikat turi:</label>
+                        <select id="certificate-type" required>
+                            <option value="">Tanlang</option>
+                            <option value="student">O'quvchi</option>
+                            <option value="teacher">O'qituvchi</option>
+                            <option value="school">Maktab</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificate-date">Sertifikat olingan sana:</label>
+                        <input type="date" id="certificate-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificate-description">Sertifikat tavsifi:</label>
+                        <textarea id="certificate-description" required
+                            placeholder="Sertifikat haqida batafsil ma'lumot..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificate-image">Sertifikat rasmi (URL):</label>
+                        <input type="text" id="certificate-image" placeholder="https://example.com/certificate.jpg"
+                            required>
+                        <p style="margin-top: 8px; font-size: 0.9rem; color: #777;">Iltimos, sertifikat rasmining
+                            internet manzilini kiriting. Rasm doimiy saqlanadi.</p>
+                    </div>
+
+                    <div class="form-group" style="display: flex; gap: 15px; margin-top: 2.5rem;">
+                        <button type="submit" class="btn"
+                            style="background: linear-gradient(to right, var(--accent-color), #2979ff); color: white; flex: 1; padding: 15px; font-size: 1.05rem;">
+                            <i class="fas fa-check-circle"></i> Sertifikatni qo'shish
+                        </button>
+                        <button type="button" id="cancel-add-btn" class="btn"
+                            style="background: linear-gradient(to right, #9e9e9e, #757575); color: white; flex: 1; padding: 15px; font-size: 1.05rem;">
+                            <i class="fas fa-times-circle"></i> Bekor qilish
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Certificate Modal -->
+    <div class="modal" id="certificate-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Sertifikat</h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="modal-image" src="" alt="Sertifikat" class="modal-img">
+                <div id="modal-details">
+                    <!-- Certificate details will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-award"></i>
+                    <span>Maktab Sertifikatlari</span>
+                </div>
+                <p>Barcha yutuqlar va mukofotlar doimiy arxivda saqlanadi</p>
+                <div class="footer-links">
+                    <a href="#home">Bosh sahifa</a>
+                    <a href="#certificates">Sertifikatlar</a>
+                    <a href="#admin">Admin panel</a>
+                    <a href="#login">Kirish</a>
+                </div>
+                <div class="footer-creator">
+                    <p>© 2023 Maktab Sertifikatlari. Barcha huquqlar himoyalangan.</p>
+                    <p>Sayt <strong>slomdev</strong> tomonidan yaratildi va barcha o'zgarishlar doimiy saqlanadi</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mock data for certificates - Doimiy saqlanadigan ma'lumotlar
+        let certificates = [
+            {
+                id: 1,
+                title: "Xalqaro matematika olimpiadasi",
+                owner: "Alijon Valijonov",
+                type: "student",
+                date: "2023-05-15",
+                description: "Xalqaro matematika olimpiadasida 1-o'rin. O'zbekistonni himoya qilgan holda jahon miqyosida g'olib chiqdi.",
+                image: "https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 2,
+                title: "Dasturlash bo'yicha musobaqa",
+                owner: "Sarvar Xakimov",
+                type: "student",
+                date: "2023-04-22",
+                description: "Respublika dasturlash musobaqasida 2-o'rin. Python dasturlash tilida yechimlar taqdim etdi.",
+                image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 3,
+                title: "Eng yaxshi o'qituvchi mukofoti",
+                owner: "Dilnoza Xolmatova",
+                type: "teacher",
+                date: "2023-06-10",
+                description: "Viloyat miqyosida eng yaxshi o'qituvchi tanlovida g'olib. Innovatsion o'qitish metodikasi uchun.",
+                image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 4,
+                title: "Sport musobaqasi g'olibi",
+                owner: "Javlon Ergashev",
+                type: "student",
+                date: "2023-03-18",
+                description: "Viloyat chempionatida 1-o'rin. Yengil atletika bo'yicha 100 metrga yugurishda rekord o'rnatdi.",
+                image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 5,
+                title: "Innovatsion dars metodikasi",
+                owner: "Aziza Karimova",
+                type: "teacher",
+                date: "2023-02-28",
+                description: "Innovatsion dars metodikasi bo'yicha respublika seminari. Yangi pedagogik texnologiyalar mavzusida.",
+                image: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 6,
+                title: "IQ test musobaqasi",
+                owner: "Shoxrux Abdurahmonov",
+                type: "student",
+                date: "2023-01-14",
+                description: "Respublika IQ test musobaqasida 3-o'rin. Mantigiy fikrlash va masalalarni yechish bo'yicha.",
+                image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 7,
+                title: "Kimyo fan olimpiadasi",
+                owner: "Malika Yusupova",
+                type: "student",
+                date: "2023-07-05",
+                description: "Respublika kimyo fan olimpiadasida 2-o'rin. Amaliy va nazariy bilimlarini namoyish etdi.",
+                image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 8,
+                title: "Pedagogik mahorat darslari",
+                owner: "Ravshan Ismoilov",
+                type: "teacher",
+                date: "2023-08-12",
+                description: "Pedagogik mahorat darslari tanlovida g'olib. Interfaol metodlarni qo'llash ustunligi uchun.",
+                image: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            }
+        ];
+
+        // State management
+        let currentUser = null;
+        let isLoggedIn = false;
+        let currentPage = "home";
+
+        // DOM Elements
+        const pages = {
+            home: document.getElementById("home-page"),
+            certificates: document.getElementById("certificates-page"),
+            login: document.getElementById("login-page"),
+            admin: document.getElementById("admin-page"),
+            addCertificate: document.getElementById("add-certificate-page")
+        };
+
+        const navLinks = {
+            home: document.getElementById("nav-home"),
+            certificates: document.getElementById("nav-certificates"),
+            admin: document.getElementById("nav-admin")
+        };
+
+        const loginBtn = document.getElementById("login-btn");
+        const logoutBtn = document.getElementById("logout-btn");
+        const loginForm = document.getElementById("login-form");
+        const addCertificateForm = document.getElementById("add-certificate-form");
+        const addCertificateBtn = document.getElementById("add-certificate-btn");
+        const cancelAddBtn = document.getElementById("cancel-add-btn");
+        const modal = document.getElementById("certificate-modal");
+        const closeModalBtn = document.getElementById("close-modal");
+        const totalCertificatesEl = document.getElementById("total-certificates");
+        const certCountEl = document.getElementById("cert-count");
+        const viewAllBtn = document.getElementById("view-all-certificates");
+        const filterType = document.getElementById("filter-type");
+        const sortBy = document.getElementById("sort-by");
+
+        // Initialize the app
+        function initApp() {
+            // Load certificates from localStorage if available
+            const savedCertificates = localStorage.getItem('maktabCertificates');
+            if (savedCertificates) {
+                certificates = JSON.parse(savedCertificates);
+            }
+
+            loadCertificates();
+            updateTotalCertificates();
+            setupEventListeners();
+            showPage("home");
+
+            // Set today's date as default for new certificates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('certificate-date').value = today;
+        }
+
+        // Save certificates to localStorage
+        function saveCertificatesToStorage() {
+            localStorage.setItem('maktabCertificates', JSON.stringify(certificates));
+        }
+
+        // Load certificates to different sections
+        function loadCertificates() {
+            // Home page (show only 6 certificates, newest first)
+            const homeCertificates = [...certificates]
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 6);
+            renderCertificates(homeCertificates, "home-certificates", false);
+
+            // All certificates page
+            const filteredCertificates = filterAndSortCertificates(certificates);
+            renderCertificates(filteredCertificates, "all-certificates", false);
+
+            // Admin page
+            renderCertificates(certificates, "admin-certificates", true);
+
+            // Update certificate count
+            certCountEl.textContent = certificates.length;
+        }
+
+        // Filter and sort certificates
+        function filterAndSortCertificates(certList) {
+            let filtered = [...certList];
+
+            // Filter by type
+            const typeFilter = filterType.value;
+            if (typeFilter !== 'all') {
+                filtered = filtered.filter(cert => cert.type === typeFilter);
+            }
+
+            // Sort
+            const sortOption = sortBy.value;
+            if (sortOption === 'newest') {
+                filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+            } else if (sortOption === 'oldest') {
+                filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
+            } else if (sortOption === 'name') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title));
+            }
+
+            return filtered;
+        }
+
+        // Render certificates to a container
+        function renderCertificates(certList, containerId, isAdminView) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = "";
+
+            if (certList.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: white; border-radius: 15px; box-shadow: var(--shadow);">
+                        <i class="fas fa-inbox" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3 style="color: #777; margin-bottom: 10px;">Sertifikatlar topilmadi</h3>
+                        <p style="color: #999;">${isAdminView ? 'Hozircha sertifikatlar mavjud emas. Yangi sertifikat qo\'shing.' : 'Bu turdagi sertifikatlar hali qo\'shilmagan.'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            certList.forEach(cert => {
+                const card = document.createElement("div");
+                card.className = "certificate-card";
+                card.dataset.id = cert.id;
+
+                // Format date
+                const dateObj = new Date(cert.date);
+                const formattedDate = dateObj.toLocaleDateString('uz-UZ', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                // Determine type text and color
+                let typeText = "";
+                let typeColor = "";
+                let badgeColor = "";
+                if (cert.type === "student") {
+                    typeText = "O'quvchi";
+                    typeColor = "#3498db";
+                    badgeColor = "linear-gradient(to right, #3498db, #2980b9)";
+                } else if (cert.type === "teacher") {
+                    typeText = "O'qituvchi";
+                    typeColor = "#9b59b6";
+                    badgeColor = "linear-gradient(to right, #9b59b6, #8e44ad)";
+                } else {
+                    typeText = "Maktab";
+                    typeColor = "#e67e22";
+                    badgeColor = "linear-gradient(to right, #e67e22, #d35400)";
+                }
+
+                card.innerHTML = `
+                    <div class="certificate-img-container">
+                        <img src="${cert.image}" alt="${cert.title}" class="certificate-img">
+                        <div class="certificate-badge" style="background: ${badgeColor};">${typeText}</div>
+                    </div>
+                    <div class="certificate-info">
+                        <h3 class="certificate-title">${cert.title}</h3>
+                        <div class="certificate-owner">
+                            <i class="fas fa-user"></i>
+                            <span>${cert.owner}</span>
+                        </div>
+                        <div class="certificate-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>${formattedDate}</span>
+                        </div>
+                        <div class="certificate-actions">
+                            <button class="btn btn-view view-certificate" data-id="${cert.id}">
+                                <i class="fas fa-eye"></i> Ko'rish
+                            </button>
+                            ${isAdminView ?
+                        `<button class="btn btn-delete delete-certificate" data-id="${cert.id}">
+                                    <i class="fas fa-trash"></i> O'chirish
+                                </button>` :
+                        `<button class="btn btn-download download-certificate" data-id="${cert.id}">
+                                    <i class="fas fa-download"></i> Yuklab olish
+                                </button>`
+                    }
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            // Add event listeners to the buttons
+            if (isAdminView) {
+                document.querySelectorAll(".delete-certificate").forEach(btn => {
+                    btn.addEventListener("click", function () {
+                        const id = parseInt(this.dataset.id);
+                        deleteCertificate(id);
+                    });
+                });
+            }
+
+            document.querySelectorAll(".view-certificate").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    const id = parseInt(this.dataset.id);
+                    viewCertificate(id);
+                });
+            });
+
+            if (!isAdminView) {
+                document.querySelectorAll(".download-certificate").forEach(btn => {
+                    btn.addEventListener("click", function () {
+                        const id = parseInt(this.dataset.id);
+                        downloadCertificate(id);
+                    });
+                });
+            }
+        }
+
+        // Update total certificates count
+        function updateTotalCertificates() {
+            totalCertificatesEl.textContent = certificates.length;
+        }
+
+        // Show a specific page
+        function showPage(pageName) {
+            // Hide all pages
+            Object.values(pages).forEach(page => {
+                if (page) page.style.display = "none";
+            });
+
+            // Remove active class from all nav links
+            Object.values(navLinks).forEach(link => {
+                if (link) link.classList.remove("active");
+            });
+
+            // Show the requested page
+            if (pages[pageName]) {
+                pages[pageName].style.display = "block";
+                currentPage = pageName;
+
+                // Update active nav link
+                if (navLinks[pageName]) {
+                    navLinks[pageName].classList.add("active");
+                }
+            }
+
+            // Special handling for admin page
+            if (pageName === "admin" && !isLoggedIn) {
+                showPage("login");
+            }
+
+            // Update login/logout buttons
+            if (isLoggedIn) {
+                loginBtn.style.display = "none";
+                logoutBtn.style.display = "block";
+            } else {
+                loginBtn.style.display = "block";
+                logoutBtn.style.display = "none";
+            }
+        }
+
+        // View certificate details
+        function viewCertificate(id) {
+            const certificate = certificates.find(cert => cert.id === id);
+            if (!certificate) return;
+
+            // Format date
+            const dateObj = new Date(certificate.date);
+            const formattedDate = dateObj.toLocaleDateString('uz-UZ', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Determine type text and color
+            let typeText = "";
+            let typeColor = "";
+            if (certificate.type === "student") {
+                typeText = "O'quvchi";
+                typeColor = "#3498db";
+            } else if (certificate.type === "teacher") {
+                typeText = "O'qituvchi";
+                typeColor = "#9b59b6";
+            } else {
+                typeText = "Maktab";
+                typeColor = "#e67e22";
+            }
+
+            document.getElementById("modal-title").textContent = certificate.title;
+            document.getElementById("modal-image").src = certificate.image;
+            document.getElementById("modal-image").alt = certificate.title;
+
+            document.getElementById("modal-details").innerHTML = `
+                <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">${certificate.title}</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                        <div>
+                            <p><strong><i class="fas fa-user" style="color: ${typeColor};"></i> Egasi:</strong></p>
+                            <p>${certificate.owner}</p>
+                        </div>
+                        <div>
+                            <p><strong><i class="fas fa-certificate" style="color: ${typeColor};"></i> Turi:</strong></p>
+                            <p style="color: ${typeColor}; font-weight: bold;">${typeText}</p>
+                        </div>
+                        <div>
+                            <p><strong><i class="fas fa-calendar-alt" style="color: ${typeColor};"></i> Sana:</strong></p>
+                            <p>${formattedDate}</p>
+                        </div>
+                        <div>
+                            <p><strong><i class="fas fa-hashtag" style="color: ${typeColor};"></i> ID:</strong></p>
+                            <p>${certificate.id}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p><strong><i class="fas fa-info-circle" style="color: ${typeColor};"></i> Tavsif:</strong></p>
+                        <p>${certificate.description}</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <button class="btn btn-download" onclick="downloadCertificate(${certificate.id})" style="flex: 1;">
+                        <i class="fas fa-download"></i> Yuklab olish
+                    </button>
+                    <button class="btn" onclick="modal.style.display='none'" style="flex: 1; background: #f0f0f0; color: #333;">
+                        <i class="fas fa-times"></i> Yopish
+                    </button>
+                </div>
+            `;
+
+            modal.style.display = "flex";
+        }
+
+        // Download certificate
+        function downloadCertificate(id) {
+            const certificate = certificates.find(cert => cert.id === id);
+            if (!certificate) return;
+
+            // In a real app, this would trigger a file download
+            // For this demo, we'll just show an alert
+            alert(`"${certificate.title}" sertifikati yuklab olindi!\n\nSertifikat doimiy arxivda saqlanib qoladi.`);
+
+            // Simulate download
+            const link = document.createElement('a');
+            link.href = certificate.image;
+            link.download = `${certificate.title}_${certificate.owner}_${certificate.date}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Delete certificate
+        function deleteCertificate(id) {
+            if (!isLoggedIn) {
+                alert("Iltimos, avval tizimga kiring!");
+                showPage("login");
+                return;
+            }
+
+            if (confirm(`Haqiqatan ham ushbu sertifikatni o'chirmoqchimisiz?\n\nO'chirilgan sertifikatlar qayta tiklanmaydi!`)) {
+                certificates = certificates.filter(cert => cert.id !== id);
+                saveCertificatesToStorage();
+                loadCertificates();
+                updateTotalCertificates();
+                alert("Sertifikat muvaffaqiyatli o'chirildi va arxivdan olib tashlandi!");
+            }
+        }
+
+        // Add new certificate
+        function addCertificate(certificate) {
+            // Generate a new ID
+            const newId = certificates.length > 0 ? Math.max(...certificates.map(c => c.id)) + 1 : 1;
+            certificate.id = newId;
+
+            certificates.unshift(certificate);
+            saveCertificatesToStorage();
+            loadCertificates();
+            updateTotalCertificates();
+            alert("Yangi sertifikat muvaffaqiyatli qo'shildi!\n\nSertifikat doimiy arxivga kiritildi.");
+            showPage("admin");
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.home.addEventListener("click", (e) => {
+                e.preventDefault();
+                showPage("home");
+            });
+
+            navLinks.certificates.addEventListener("click", (e) => {
+                e.preventDefault();
+                showPage("certificates");
+            });
+
+            navLinks.admin.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (isLoggedIn) {
+                    showPage("admin");
+                } else {
+                    showPage("login");
+                }
+            });
+
+            // View all certificates button
+            viewAllBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                showPage("certificates");
+            });
+
+            // Login/logout
+            loginBtn.addEventListener("click", () => {
+                showPage("login");
+            });
+
+            logoutBtn.addEventListener("click", () => {
+                isLoggedIn = false;
+                currentUser = null;
+                showPage("home");
+                alert("Siz tizimdan chiqdingiz!");
+            });
+
+            // Login form
+            loginForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const username = document.getElementById("username").value;
+                const password = document.getElementById("password").value;
+
+                if (username === "slomdev" && password === "slomdev") {
+                    isLoggedIn = true;
+                    currentUser = username;
+                    showPage("admin");
+                    alert("Admin sifatida tizimga kirdingiz!\n\nEndi sertifikatlarni boshqarishingiz mumkin.");
+                } else {
+                    alert("Noto'g'ri login yoki parol!\n\nIltimos, demo ma'lumotlardan foydalaning.");
+                }
+            });
+
+            // Add certificate button
+            addCertificateBtn.addEventListener("click", () => {
+                showPage("addCertificate");
+            });
+
+            // Cancel add certificate
+            cancelAddBtn.addEventListener("click", () => {
+                showPage("admin");
+            });
+
+            // Add certificate form
+            addCertificateForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const title = document.getElementById("certificate-title").value;
+                const owner = document.getElementById("certificate-owner").value;
+                const type = document.getElementById("certificate-type").value;
+                const date = document.getElementById("certificate-date").value;
+                const description = document.getElementById("certificate-description").value;
+                const image = document.getElementById("certificate-image").value;
+
+                // Simple validation
+                if (!title || !owner || !type || !date || !description || !image) {
+                    alert("Iltimos, barcha maydonlarni to'ldiring!\n\nSertifikat doimiy saqlanishi uchun barcha ma'lumotlar kerak.");
+                    return;
+                }
+
+                const newCertificate = {
+                    title,
+                    owner,
+                    type,
+                    date,
+                    description,
+                    image
+                };
+
+                addCertificate(newCertificate);
+
+                // Reset form
+                addCertificateForm.reset();
+                // Set today's date as default
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('certificate-date').value = today;
+            });
+
+            // Filter and sort event listeners
+            filterType.addEventListener("change", () => {
+                loadCertificates();
+            });
+
+            sortBy.addEventListener("change", () => {
+                loadCertificates();
+            });
+
+            // Modal close
+            closeModalBtn.addEventListener("click", () => {
+                modal.style.display = "none";
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                }
+            });
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+
+</html>

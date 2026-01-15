@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Haqida | To'liq Ma'lumot</title>
+    <style>
+        :root {
+            --primary: #004a99;
+            --secondary: #f8f9fa;
+            --text: #333;
+            --accent: #e67e22;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sarlavha */
+        .page-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+        }
+
+        /* Bo'limlar */
+        section {
+            margin-bottom: 50px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 30px;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Ma'lumotlar jadvali */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .info-table td,
+        .info-table th {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        .info-table th {
+            background-color: var(--secondary);
+            text-align: left;
+            width: 30%;
+        }
+
+        /* Ro'yxatlar */
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            background: var(--secondary);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* Maktab tartibi */
+        .schedule {
+            background: #fffbe6;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px dashed var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--secondary);
+            font-size: 0.9rem;
+        }
+        footer p{
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="page-header">
+        <h1>Maktab Haqida</h1>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2>Umumiy ma'lumotlar</h2>
+            <p>Bizning maktabimiz zamonaviy ta'lim standartlari asosida tashkil etilgan bo'lib, o'quvchilarga
+                chuqurlashtirilgan bilim berishga ixtisoslashgan. Maktab binosi barcha texnik va xavfsizlik talablariga
+                javob beradi.</p>
+
+            <table class="info-table">
+                <tr>
+                    <th>Tashkil etilgan yil:</th>
+                    <td>2005-yil</td>
+                </tr>
+                <tr>
+                    <th>Maktab sig'imi:</th>
+                    <td>1500 o'rinli</td>
+                </tr>
+                <tr>
+                    <th>Ta'lim tili:</th>
+                    <td>O'zbek, Rus, Ingliz (ayrim fanlar)</td>
+                </tr>
+                <tr>
+                    <th>Sinfxonalar soni:</th>
+                    <td>60 ta (barcha texnik jihozlangan)</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>O'quv dasturi va yo'nalishlar</h2>
+            <p>Maktabimizda davlat ta'lim standartlaridan tashqari, o'quvchilarning qiziqishlaridan kelib chiqib
+                quyidagi yo'nalishlarga urg'u beriladi:</p>
+            <ul class="features-list">
+                <li><strong>Aniq fanlar:</strong> Matematika va fizika chuqurlashtirilgan holda o'rgatiladi.</li>
+                <li><strong>Xorijiy tillar:</strong> Ingliz tili haftasiga 6-10 soat davomida o'tiladi.</li>
+                <li><strong>IT va Dasturlash:</strong> 5-sinfdan boshlab zamonaviy IT ko'nikmalari beriladi.</li>
+                <li><strong>STEM Lab:</strong> Amaliy tajribalar o'tkazish uchun maxsus laboratoriyalar mavjud.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Maktab tartibi va kun tartibi</h2>
+            <div class="schedule">
+                <p><strong>Darslar boshlanishi:</strong> 08:30</p>
+                <p><strong>Darslar yakunlanishi:</strong> 15:30 (fakultativ mashg'ulotlar bilan 17:00 gacha)</p>
+                <p><strong>Tanaffuslar:</strong> Har bir darsdan so'ng 5-10 daqiqa, tushlik uchun 30 daqiqa.</p>
+                <p><strong>Maktab formasi:</strong> Maktab tomonidan belgilangan yagona klassik forma majburiy.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Yaratilgan sharoitlar</h2>
+            <p>O'quvchilar darsdan tashqari vaqtlarini mazmunli o'tkazishlari uchun quyidagi imkoniyatlar yaratilgan:
+            </p>
+            <ul class="features-list">
+                <li>30 000 dan ortiq kitob fondiga ega kutubxona</li>
+                <li>Yopiq va ochiq sport maydonchalari (Futbol, Basketbol)</li>
+                <li>Zamonaviy Oshxona (3 mahal issiq ovqat imkoniyati)</li>
+                <li>Psixologik va tibbiy xizmat xonasi</li>
+                <li>Badiiy havaskorlik va musiqa to'garaklari</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Yutuqlarimiz</h2>
+            <p>So'nggi 3 yil ichida maktabimiz o'quvchilari fan olimpiadalarining viloyat va respublika bosqichlarida 20
+                dan ortiq sovrinli o'rinlarni egallashdi. Bitiruvchilarimizning 90% dan ortig'i nufuzli oliygohlarga
+                davlat granti asosida qabul qilinmoqda.</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Maktab Nomi. Barcha ma'lumotlar saqlangan.</p>
+    </footer>
+
+</body>
+
+</html>
